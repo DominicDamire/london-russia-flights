@@ -318,6 +318,7 @@
           </select>
         </label>
 
+        <label class="check-label"><input id="filter-under700" type="checkbox" checked /> Under £700 (40 kg)</label>
         <label class="check-label"><input id="filter-max12" type="checkbox" checked /> Max 12h Layover</label>
         <label class="check-label"><input id="filter-fast" type="checkbox" /> Under 22h Door-to-Door</label>
         <label class="check-label"><input id="filter-onestop" type="checkbox" /> 1-Stop Only</label>
@@ -618,10 +619,10 @@
         "doorMin": 1110,
         "doorLabel": "18h 30m",
         "layoverLabel": "6h 25m night SAW→IST transfer (02:40→09:05) — 1 stop",
-        "totalMin": 714,
+        "totalMin": 696,
         "totalMax": 754,
-        "totalDisplay": "~£714–£754",
-        "bagSummary": "40 kg (£593 w/ 25+23 kg!) • UK Visa/Mastercard work on BOTH legs!",
+        "totalDisplay": "~£696–£754",
+        "bagSummary": "40 kg (~£696 w/ Tutu £215 • ~£714 OTT UK card • £575–£593 w/ 1 bag!)",
         "leg1": {
           "title": "Leg 1: Pegasus PC 7294 STN → SAW via Trip.com (Sun Dec 20)",
           "schedule": "Sun 20 19:55 STN → Mon 21 02:40 SAW (3h 45m)",
@@ -645,6 +646,11 @@
             "label": "Book Turkish Mon 21 (OTT £233)",
             "url": "https://www.onetwotrip.com/en-gb/f/search/2112ISTKZN?sc=E&p=1_0_0",
             "primary": true
+          },
+          {
+            "label": "Turkish Tutu (£215 MIR)",
+            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0",
+            "primary": false
           }
         ],
         "layoverMin": 385
@@ -782,9 +788,9 @@
         "doorMin": 1240,
         "doorLabel": "20h 40m",
         "layoverLabel": "8h 25m overnight SAW→IST transfer (00:40→09:05)",
-        "totalMin": 670,
+        "totalMin": 655,
         "totalMax": 735,
-        "totalDisplay": "~£670–£735",
+        "totalDisplay": "~£655–£735",
         "bagSummary": "40 kg checked • UK Visa/Mastercard work on BOTH legs!",
         "leg1": {
           "title": "Leg 1: AJet STN → SAW (Sun Dec 20 — £267 Base!)",
@@ -835,9 +841,9 @@
         "doorMin": 1260,
         "doorLabel": "21h 00m",
         "layoverLabel": "8h 55m overnight SAW→IST transfer (00:10→09:05)",
-        "totalMin": 673,
+        "totalMin": 655,
         "totalMax": 713,
-        "totalDisplay": "~£673–£713",
+        "totalDisplay": "~£655–£713",
         "bagSummary": "40 kg (£550 w/ 25+23 kg!) • Cheapest Thu 17 UK-card 1-stop!",
         "leg1": {
           "title": "Leg 1: Pegasus STN → SAW via Trip.com (Thu Dec 17)",
@@ -862,6 +868,11 @@
             "label": "Book Turkish Fri 18 (OTT)",
             "url": "https://www.onetwotrip.com/en-gb/f/search/1812ISTKZN?sc=E&p=1_0_0",
             "primary": true
+          },
+          {
+            "label": "Turkish Tutu (£215 MIR)",
+            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0",
+            "primary": false
           }
         ],
         "layoverMin": 535
@@ -1785,6 +1796,7 @@
       depDate: "ALL",
       country: "ALL",
       sort: "recommended",
+      under700Only: true,
       max12Only: true,
       fastOnly: false,
       oneStopOnly: false,
@@ -1803,6 +1815,7 @@
         if (state.dest !== "ALL" && r.dest !== state.dest) return false;
         if (state.depDate !== "ALL" && r.depDate !== state.depDate) return false;
         if (state.country !== "ALL" && r.country !== state.country) return false;
+        if (state.under700Only && r.totalMin > 700) return false;
         if (state.max12Only && r.layoverMin > 720) return false;
         if (state.fastOnly && r.doorMin > 1320) return false;
         if (state.oneStopOnly && r.stops > 1) return false;
@@ -1954,6 +1967,7 @@
     document.getElementById("filter-date").addEventListener("change", (e) => { state.depDate = e.target.value; updateUI(); });
     document.getElementById("filter-country").addEventListener("change", (e) => { state.country = e.target.value; updateUI(); });
     document.getElementById("sort-by").addEventListener("change", (e) => { state.sort = e.target.value; updateUI(); });
+    document.getElementById("filter-under700").addEventListener("change", (e) => { state.under700Only = e.target.checked; updateUI(); });
     document.getElementById("filter-max12").addEventListener("change", (e) => { state.max12Only = e.target.checked; updateUI(); });
     document.getElementById("filter-fast").addEventListener("change", (e) => { state.fastOnly = e.target.checked; updateUI(); });
     document.getElementById("filter-onestop").addEventListener("change", (e) => { state.oneStopOnly = e.target.checked; updateUI(); });
@@ -1965,6 +1979,7 @@
       state.depDate = "ALL";
       state.country = "ALL";
       state.sort = "recommended";
+      state.under700Only = false;
       state.max12Only = false;
       state.fastOnly = false;
       state.oneStopOnly = false;
@@ -1973,6 +1988,7 @@
       document.getElementById("filter-date").value = "ALL";
       document.getElementById("filter-country").value = "ALL";
       document.getElementById("sort-by").value = "recommended";
+      document.getElementById("filter-under700").checked = false;
       document.getElementById("filter-max12").checked = false;
       document.getElementById("filter-fast").checked = false;
       document.getElementById("filter-onestop").checked = false;
