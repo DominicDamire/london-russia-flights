@@ -2,2003 +2,1801 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>London → Almetyevsk Area (NO MOSCOW • 23 Live Dec 13 Routes (Dec 17–20) • Full Times)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>London → Almetyevsk Flights</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-fg: #ffffff;
-      --success-bg: #ecfdf5;
-      --success-fg: #047857;
-      --success-border: #a7f3d0;
-      --warn-bg: #fffbeb;
-      --warn-fg: #b45309;
-      --warn-border: #fde68a;
-      --err-bg: #fef2f2;
-      --err-fg: #b91c1c;
-      --err-border: #fecaca;
-      --tag-bg: #eef2ff;
-      --tag-fg: #3730a3;
-      --time-bg: #f0f9ff;
-      --time-fg: #0369a1;
-      --time-border: #bae6fd;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --navy: #071a36;
+      --navy-2: #0f294d;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #f1f5f9;
+      --orange: #ff6b00;
+      --orange-hover: #e65f00;
+      --blue: #0066ff;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --radius: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 16px 14px 48px; }
-    @media (min-width: 640px) { .container { padding: 24px 24px 56px; } }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; box-shadow: var(--shadow);
+    /* ===== TOP SKYSCANNER / AVIASALES SEARCH HEADER ===== */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 14px 16px;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
     }
 
-    .header-card { padding: 18px; margin-bottom: 16px; }
-    @media (min-width: 640px) { .header-card { padding: 22px 24px; } }
+    /* Compact search inputs grid */
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .search-grid {
+        grid-template-columns: 1.35fr 1.15fr 0.85fr 0.9fr 0.85fr;
+      }
+    }
+    .field {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .field.span-2 { grid-column: span 2; }
+    @media (min-width: 680px) { .field.span-2 { grid-column: span 1; } }
 
-    .header-top { display: flex; flex-direction: column; gap: 14px; }
-    @media (min-width: 920px) {
-      .header-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+    .field label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .field select,
+    .field input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      padding: 0;
+      min-width: 0;
     }
 
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
-
-    .chip {
-      display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
-      padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-soft); color: var(--muted);
+    /* Date chips row inside header */
+    .date-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
     }
-    .chip-primary { background: var(--tag-bg); color: var(--tag-fg); border-color: #c7d2fe; }
-    .chip-success { background: var(--success-bg); color: var(--success-fg); border-color: var(--success-border); }
-    .chip-warning { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-border); }
-    .chip-error { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-border); }
-    .chip-time { background: var(--time-bg); color: var(--time-fg); border-color: var(--time-border); }
-
-    h1 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
-    @media (min-width: 640px) { h1 { font-size: 25px; } }
-    .subtitle { margin: 0; font-size: 13px; color: var(--muted); }
-
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; flex-shrink: 0; }
-    .tab-btn {
-      white-space: nowrap; font-size: 13px; font-weight: 600; padding: 9px 14px;
-      border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface);
-      color: var(--text); cursor: pointer;
+    .date-strip::-webkit-scrollbar { display: none; }
+    .date-chip {
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
     }
-    .tab-btn:hover { background: var(--surface-soft); }
-    .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-
-    .highlights { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
-    @media (min-width: 600px) { .highlights { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1020px) { .highlights { grid-template-columns: repeat(4, 1fr); } }
-
-    .stat-box {
-      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-    }
-    .stat-kicker { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .kicker-green { color: var(--success-fg); }
-    .kicker-blue { color: var(--primary); }
-    .kicker-warn { color: var(--warn-fg); }
-    .kicker-time { color: var(--time-fg); }
-    .stat-price { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .stat-price span { font-size: 12px; font-weight: 600; color: var(--muted); }
-    .stat-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    .banner {
-      margin-top: 14px; padding: 11px 14px; border-radius: 10px;
-      background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-fg);
-      font-size: 12.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center;
-    }
-    .banner-warn {
-      background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-fg);
+    .date-chip.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
     }
 
-    .filter-card { padding: 14px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .dest-pill {
-      font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px;
-      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer;
+    /* Live search bar */
+    .live-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
     }
-    .dest-pill:hover { background: var(--surface-soft); }
-    .dest-pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
-
-    .filter-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
-    select {
-      font-family: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px;
-      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer;
+    .live-link {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.12);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
     }
-    .check-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer; user-select: none; }
-    .reset-btn {
-      margin-left: auto; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 8px;
-      border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--text); cursor: pointer;
+    .live-link:hover { background: rgba(255,255,255,0.22); }
+
+    /* ===== MAIN BODY ===== */
+    .main {
+      padding: 12px 12px 48px;
     }
-    .reset-btn:hover { background: var(--border); }
 
-    .routes-list { display: flex; flex-direction: column; gap: 14px; }
-    .route-card { padding: 16px; }
-    @media (min-width: 640px) { .route-card { padding: 18px 20px; } }
-
-    .route-head { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
-    @media (min-width: 820px) { .route-head { flex-direction: row; align-items: flex-start; } }
-
-    .route-title { margin: 4px 0 4px; font-size: 16.5px; font-weight: 800; line-height: 1.3; }
-    .route-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
-
-    .right-boxes { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
-    .time-box {
-      background: var(--time-bg); border: 1px solid var(--time-border); border-radius: 10px;
-      padding: 9px 13px; min-width: 175px; text-align: left;
+    /* Controls strip: Sort + quick toggles + Add own */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .time-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--time-fg); font-weight: 700; }
-    .time-value { font-size: 19px; font-weight: 800; color: var(--time-fg); font-variant-numeric: tabular-nums; line-height: 1.2; margin: 2px 0; }
-    .time-sub { font-size: 11.5px; color: var(--muted); }
-
-    .price-box {
-      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px;
-      padding: 9px 13px; min-width: 205px; text-align: left;
+    .sort-tabs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    @media (min-width: 820px) { .price-box { text-align: right; } }
-    .price-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
-    .price-value { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; margin: 2px 0; }
-    .price-sub { font-size: 11.5px; color: var(--muted); }
-
-    .legs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
-    @media (min-width: 720px) { .legs-grid { grid-template-columns: 1fr 1fr; } }
-    .leg-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
-    .leg-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    .leg-sched { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
-    .leg-line { font-size: 12.5px; margin-top: 2px; }
-
-    .route-foot {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 10px; justify-content: space-between;
+    .sort-tabs::-webkit-scrollbar { display: none; }
+    .sort-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
     }
-    @media (min-width: 760px) { .route-foot { flex-direction: row; align-items: center; } }
-    .route-note { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 680px; }
-
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-link {
-      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
-      font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 8px;
-      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); white-space: nowrap;
+    .sort-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
     }
-    .btn-link:hover { background: var(--surface-soft); }
-    .btn-link.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
-    .btn-link.primary:hover { background: var(--primary-hover); }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th {
-      text-align: left; padding: 10px 10px; background: var(--surface-soft);
-      border-bottom: 1px solid var(--border-strong); font-size: 11.5px; font-weight: 700;
-      color: var(--muted); white-space: nowrap;
+    .right-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:hover td { background: #fafcff; }
-    .table-links { display: flex; flex-direction: column; gap: 5px; }
-    .table-links .btn-link { font-size: 11.5px; padding: 5px 9px; justify-content: center; }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill input { margin: 0; accent-color: var(--navy); }
+    .toggle-pill.on {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
 
-    .two-col { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; } }
-    .info-card { padding: 18px 20px; }
-    .info-card h2 { margin: 0 0 10px; font-size: 16px; }
-    .info-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-    .info-card li { margin-bottom: 8px; }
-    .info-card strong { color: var(--text); }
-    .info-card a { color: var(--primary); }
+    .add-btn {
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .add-btn:hover { opacity: 0.92; }
 
-    .text-green { color: var(--success-fg); font-weight: 700; }
-    .text-blue { color: var(--time-fg); font-weight: 700; }
-    .text-red { color: var(--err-fg); font-weight: 700; }
-    .text-muted { color: var(--muted); }
-    .num { font-variant-numeric: tabular-nums; }
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 2px 10px;
+    }
+    .reset-link {
+      border: 0;
+      background: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* ===== ADD MY OWN FLIGHT DRAWER ===== */
+    .composer {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .composer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .composer-head strong { font-size: 14.5px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(4, 1fr); } }
+    .f-group { display: flex; flex-direction: column; gap: 3px; }
+    .f-group.full { grid-column: 1 / -1; }
+    .f-group.half { grid-column: span 2; }
+    .f-group label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .f-group input, .f-group select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      width: 100%;
+    }
+    .composer-foot {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ===== AVIASALES / SKYSCANNER TICKET ROW ===== */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ticket {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ticket:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .ticket-main {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    @media (min-width: 680px) {
+      .ticket-main {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+
+    .ticket-left {
+      flex: 1;
+      padding: 13px 14px 12px;
+      min-width: 0;
+    }
+
+    .t-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .t-airlines {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .t-date {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+
+    .heart-btn {
+      border: 0;
+      background: none;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      color: #cbd5e1;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+    .heart-btn.saved { color: #ef4444; }
+
+    /* Flight timeline — classic Skyscanner / Aviasales */
+    .timeline {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+    .endpoint { min-width: 56px; }
+    .endpoint.end { text-align: right; }
+    .time {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .time sup {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-left: 1px;
+    }
+    .code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .middle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+    .dur {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .track {
+      width: 100%;
+      height: 2px;
+      background: #cbd5e1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .track::before, .track::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #94a3b8;
+      position: absolute;
+      top: -2px;
+    }
+    .track::before { left: 0; }
+    .track::after { right: 0; }
+    .stop-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--orange);
+    }
+    .layover-txt {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .layover-txt.short { color: var(--green); font-weight: 600; }
+
+    .t-sub {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .t-sub strong { color: var(--ink); font-weight: 600; }
+
+    /* Right Price + CTA column */
+    .ticket-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px 13px;
+      border-top: 1px solid var(--line-soft);
+      background: #fafbfc;
+    }
+    @media (min-width: 680px) {
+      .ticket-right {
+        width: 196px;
+        flex-shrink: 0;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-end;
+        text-align: right;
+        border-top: 0;
+        border-left: 1px dashed var(--line);
+        padding: 14px 16px;
+        gap: 8px;
+      }
+    }
+
+    .price-num {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .price-bag {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cta-btn {
+      border: 0;
+      background: var(--orange);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: var(--orange-hover); }
+    @media (min-width: 680px) {
+      .cta-btn { width: 100%; }
+    }
+
+    /* ===== EXPANDED ITINERARY DRAWER (ONLY WHEN TAPPED) ===== */
+    .drawer {
+      border-top: 1px solid var(--line);
+      background: #f8fafc;
+      padding: 14px;
+      display: none;
+    }
+    .ticket.open .drawer { display: block; }
+
+    .step {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .step + .step { border-top: 1px solid var(--line); }
+    .step-info { min-width: 0; }
+    .step-title { font-size: 13px; font-weight: 700; }
+    .step-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .book-link {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .book-link:hover { background: var(--navy-2); }
+    .book-link.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+    }
+
+    .layover-banner {
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin: 4px 0;
+    }
+    .layover-banner.ok {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .drawer-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .note-input {
+      flex: 1;
+      min-width: 180px;
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .del-btn {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: var(--red);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .empty {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .empty strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+
     .hidden { display: none !important; }
-
-    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
   </style>
 </head>
 <body>
-  <div class="container">
 
-    <!-- Header -->
-    <header class="card header-card">
-      <div class="header-top">
-        <div>
-          <div class="pill-row">
-            <span class="chip chip-error">&#128683; ZERO MOSCOW LAYOVERS (SVO/VKO/DME Excluded)</span>
-            <span class="chip chip-success">Live Dec 13 • 23 Routes • Trip.com &amp; Aviasales Prices Included</span>
-            <span class="chip chip-time">Exact Flight + Door-to-Door Times</span>
-          </div>
-          <h1>London → Almetyevsk Area (100% Moscow-Free • 23 Live Routes)</h1>
-          <p class="subtitle">
-            Every live non-Moscow route (Dec 17–20) via <strong>Istanbul (IST/SAW)</strong>, <strong>Dubai (DXB)</strong>, and <strong>St Petersburg (LED)</strong> into <strong>Chelny/NBC (1h 20m)</strong>, <strong>Izhevsk (2h 45m)</strong>, <strong>Kazan (3h 30m)</strong>, <strong>Ufa (3h 45m)</strong>, and <strong>Samara (3h 45m)</strong> — including your <strong>Trip.com (£292–£386)</strong> and <strong>Aviasales/Kupibilet (£115 w/ 20 kg)</strong> finds!
-          </p>
-        </div>
-
-        <div class="tabs">
-          <button data-view="cards" class="tab-btn active">All Routes (<span id="count-cards">17</span>)</button>
-          <button data-view="table" class="tab-btn">Full Master Table</button>
-          <button data-view="istanbul6" class="tab-btn">Your 6 Istanbul Routes (Trip.com)</button>
-          <button data-view="extras" class="tab-btn">Airports, Ruled-Out Hubs &amp; Rules</button>
-        </div>
+  <!-- TOP SEARCH HEADER -->
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <div class="brand-title">✈ London &rarr; Almetyevsk</div>
+        <div class="brand-sub">Live prices · Dec 13</div>
       </div>
 
-      <!-- Top 4 Non-Moscow Highlights -->
-      <div class="highlights">
-        <div class="stat-box">
-          <div class="stat-kicker kicker-time">&#9889; Shortest Affordable! Antalya 3h 55m (Same Airport)</div>
-          <div class="stat-price">16h 05m <span>door-to-door (12h 35m fly)</span></div>
-          <div class="stat-desc">Fri 18 Jet2 LON&rarr;AYT (£484) + Southwind AYT&rarr;KZN (£108 10 kg; ~£792–£862 w/ 40 kg)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-kicker kicker-green">&#9733; Cheapest 1-Stop! (Trip.com + Nordwind)</div>
-          <div class="stat-price">~£480–£497 <span>Thu Dec 17 (40 kg)</span></div>
-          <div class="stat-desc">Trip.com Pegasus 17:25 (<strong>£319 for 30 kg!</strong>) + Fri 18 Nordwind IST&rarr;KZN (£93 w/ 20 kg)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-kicker kicker-green">&#9733; Best Weekend! Your Trip.com + Aviasales Deal</div>
-          <div class="stat-price">~£565–£595 <span>21h 35m d2d (40 kg)</span></div>
-          <div class="stat-desc">Sat 19 Trip.com Pegasus 23:20 (<strong>£386 30 kg</strong>) + Sun 20 Aviasales Pobeda (<strong>£115 w/ 20 kg!</strong>)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-kicker kicker-blue">&#9733; Closest! Chelny / NBC via St Petersburg (1h 20m)</div>
-          <div class="stat-price">18h 45m <span>door-to-door (Sat 19)</span></div>
-          <div class="stat-desc">Sat 19 RAM&rarr;LED (9h 55m, 46 kg) + Pobeda LED&rarr;NBC &bull; Or Sun 20 RAM (£539) + Nordwind (<strong>~£651</strong>)</div>
-        </div>
-      </div>
-
-      <div class="banner">
-        <div>
-          <strong>Huge Savings Found via Your Screenshots:</strong>
-          <strong>Trip.com (`uk.trip.com`)</strong> beats Pegasus direct by <strong>£30–£57/ticket</strong> every day (Comfort Flex <strong>30 kg + 8 kg cabin</strong> = £319 Thu 17, £386 Sat 19, £361 Sun 20, £335 Mon 21!), and <strong>Aviasales / Kupibilet</strong> has Pobeda `IST&rarr;KZN` WITH <strong>20 kg checked bag for £115</strong> (£30 cheaper than Tutu!).
-        </div>
-        <div style="white-space:nowrap; font-weight:700;">£1 &asymp; 108 &#8381; &bull; &euro;1 &asymp; £0.80</div>
-      </div>
-    </header>
-
-    <!-- Filters -->
-    <section id="filter-bar" class="card filter-card">
-      <div class="filter-row">
-        <span style="font-size:13px; font-weight:700; color:var(--muted);">Airport (Drive to Almetyevsk):</span>
-        <button data-dest="ALL" class="dest-pill active">All Non-Moscow (23)</button>
-        <button data-dest="NBC" class="dest-pill">Chelny / NBC (1h 20m)</button>
-        <button data-dest="IJK" class="dest-pill">Izhevsk IJK (2h 45m)</button>
-        <button data-dest="KZN" class="dest-pill">Kazan KZN (3h 30m)</button>
-        <button data-dest="UFA" class="dest-pill">Ufa UFA (3h 45m)</button>
-        <button data-dest="KUF" class="dest-pill">Samara KUF (3h 45m)</button>
-      </div>
-
-      <div class="filter-row">
-        <label class="filter-label">
-          <span>Dep Date:</span>
-          <select id="filter-date">
-            <option value="ALL">All Dates (Dec 17–20)</option>
-            <option value="Dec 17">Thu Dec 17</option>
-            <option value="Dec 18">Fri Dec 18</option>
-            <option value="Dec 19">Sat Dec 19</option>
-            <option value="Dec 20">Sun Dec 20</option>
-            </select>
-        </label>
-
-        <label class="filter-label">
-          <span>Transit Hub:</span>
-          <select id="filter-country">
-            <option value="ALL">All Non-Moscow Hubs</option>
-            <option value="Turkey">Istanbul (IST / SAW)</option>
-            <option value="UAE">Dubai (DXB — 1 Ticket)</option>
-            <option value="Morocco/LED">Casablanca + St Petersburg (LED)</option>
-            </select>
-        </label>
-
-        <label class="filter-label">
-          <span>Sort:</span>
-          <select id="sort-by">
-            <option value="recommended">Recommended Overall</option>
-            <option value="door">Fastest Door-to-Door (Almetyevsk)</option>
-            <option value="flight">Fastest Flight + Layover Only</option>
-            <option value="price">Cheapest Total (40–46 kg)</option>
-            <option value="drive">Closest Airport to Almetyevsk</option>
-            <option value="stops">Fewest Stops</option>
+      <div class="search-grid">
+        <div class="field span-2">
+          <label for="inp-dest">Destination</label>
+          <select id="inp-dest">
+            <option value="ALL">Any near Almetyevsk</option>
+            <option value="KZN">Kazan (KZN · 3.5h drive)</option>
+            <option value="NBC">Chelny / NBC (1h 20m)</option>
+            <option value="IJK">Izhevsk (IJK · 2h 45m)</option>
+            <option value="UFA">Ufa (UFA · 3h 45m)</option>
+            <option value="KUF">Samara (KUF · 3h 45m)</option>
+            <option value="UUA">Bugulma (UUA · 50m · Moscow)</option>
           </select>
-        </label>
-
-        <label class="check-label"><input id="filter-under700" type="checkbox" checked /> Under £700 (40 kg)</label>
-        <label class="check-label"><input id="filter-max12" type="checkbox" checked /> Max 12h Layover</label>
-        <label class="check-label"><input id="filter-fast" type="checkbox" /> Under 22h Door-to-Door</label>
-        <label class="check-label"><input id="filter-onestop" type="checkbox" /> 1-Stop Only</label>
-        <label class="check-label"><input id="filter-sameairport" type="checkbox" /> No Airport Change</label>
-        <label class="check-label"><input id="filter-ukcard" type="checkbox" /> UK Cards Only (No MIR)</label>
-
-        <button id="reset-filters" class="reset-btn">Reset</button>
-      </div>
-    </section>
-
-    <!-- VIEW 1: Cards -->
-    <main id="view-cards" class="routes-list"></main>
-
-    <!-- VIEW 2: Full Master Table -->
-    <section id="view-table" class="card hidden" style="overflow:hidden;">
-      <div style="padding:14px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <strong style="font-size:15px;">Full Moscow-Free Master Table — All 23 Live Dec 13 Routes (Dec 17–20) (Exact Flight + Door-to-Door Times)</strong>
-        <span id="table-count" class="text-muted" style="font-size:12px;"></span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th># / Airport</th>
-              <th>Dep Date</th>
-              <th>Route &amp; Layover</th>
-              <th>Stops</th>
-              <th>Flight + Layover</th>
-              <th>Drive</th>
-              <th>Door-to-Door</th>
-              <th>Leg 1 + Leg 2 (40–46 kg)</th>
-              <th>Grand Total</th>
-              <th>Direct Links</th>
-            </tr>
-          </thead>
-          <tbody id="table-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- VIEW 3: Your 6 Istanbul Routes (Re-priced with Trip.com + Aviasales!) -->
-    <section id="view-istanbul6" class="hidden">
-      <div class="card info-card" style="margin-bottom:14px;">
-        <h2>Your 6 Istanbul Routes — Re-Priced with Trip.com &amp; Aviasales (Live Dec 13)</h2>
-        <p class="subtitle" style="margin-bottom:10px;">
-          All 6 routes are <strong>100% Moscow-free (1 stop via Istanbul SAW &rarr; IST)</strong>. Buying Leg 1 on <strong>Trip.com</strong> (Comfort Flex 30 kg + 8 kg cabin) and Pobeda on <strong>Aviasales/Kupibilet (£115 w/ 20 kg)</strong> drops the real 40 kg totals by <strong>£60–£90</strong> vs Pegasus direct + Tutu!
-        </p>
-        <div class="table-wrap">
-          <table class="num">
-            <thead>
-              <tr>
-                <th># / Date</th>
-                <th>Leg 1: STN &rarr; SAW (Trip.com Live)</th>
-                <th>Layover</th>
-                <th>Leg 2: IST &rarr; KZN (Aviasales / OTT)</th>
-                <th>Fly / Door-to-Door</th>
-                <th>1-Bag Total (+£25 bus)</th>
-                <th>40 kg Total (+£25 bus)</th>
-                <th>Direct Booking Links</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="background:#f0fdf4;">
-                <td><strong>#2 &#9733; YOUR PHOTO!</strong><br>Sat Dec 19</td>
-                <td><strong>Pegasus PC 1174</strong> 23:20&rarr;06:05+1<br>Trip.com: £347 (12k) / <strong>£360 (25k)</strong> / <strong>£386 (30k)</strong></td>
-                <td>9h 55m</td>
-                <td><strong>Pobeda DP-974</strong> (Sun 20)<br>16:00&rarr;20:25 • <strong>£115 w/ 20 kg Aviasales!</strong> (£145 Tutu)</td>
-                <td><strong>18h 05m</strong><br><span class="text-blue">21h 35m d2d</span></td>
-                <td><strong>£500</strong> (25k+20k)<br><strong>£526</strong> (30k+20k)</td>
-                <td><strong>~£565–£595</strong><br><span class="text-green">Best Sat 19 price!</span></td>
-                <td><div class="table-links"><a href="https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP" target="_blank" rel="noopener noreferrer" class="btn-link primary">Trip.com Sat 19 &#8599;</a><a href="https://www.aviasales.ru/search/IST2012KZN1" target="_blank" rel="noopener noreferrer" class="btn-link primary">Aviasales £115 &#8599;</a></div></td>
-              </tr>
-              <tr>
-                <td><strong>#1</strong><br>Sun Dec 20</td>
-                <td><strong>Pegasus PC 7024</strong> 22:10&rarr;04:55+1<br>Trip.com: £352 (12k) / ~£365 (25k) / ~£390 (30k)</td>
-                <td>11h 00m</td>
-                <td><strong>Pobeda DP-974</strong> (Mon 21, <strong>6 left</strong>)<br>15:55&rarr;20:25 • ~£115–£145 w/ 20 kg</td>
-                <td><strong>19h 15m</strong><br><span class="text-blue">22h 45m d2d</span></td>
-                <td><strong>~£505–£535</strong></td>
-                <td><strong>~£565–£615</strong><br><span class="text-green">Nordwind 17:15: £558</span></td>
-                <td><div class="table-links"><a href="https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP" target="_blank" rel="noopener noreferrer" class="btn-link primary">Trip.com Sun 20 &#8599;</a><a href="https://www.aviasales.ru/search/IST2112KZN1" target="_blank" rel="noopener noreferrer" class="btn-link primary">Aviasales Dec 21 &#8599;</a></div></td>
-              </tr>
-              <tr>
-                <td><strong>#3</strong><br>Sun Dec 20</td>
-                <td><strong>Pegasus PC 1174</strong> 23:20&rarr;06:05+1<br>Trip.com: £371 (12k) / ~£385 (25k) / ~£410 (30k)</td>
-                <td>9h 50m</td>
-                <td><strong>Pobeda DP-974</strong> (Mon 21, <strong>6 left</strong>)<br>15:55&rarr;20:25 • ~£115–£145 w/ 20 kg</td>
-                <td><strong>18h 05m</strong><br><span class="text-blue">21h 35m d2d</span></td>
-                <td><strong>~£525–£555</strong></td>
-                <td><strong>~£585–£635</strong></td>
-                <td><div class="table-links"><a href="https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP" target="_blank" rel="noopener noreferrer" class="btn-link primary">Trip.com Sun 20 &#8599;</a><a href="https://www.aviasales.ru/search/IST2112KZN1" target="_blank" rel="noopener noreferrer" class="btn-link primary">Aviasales Dec 21 &#8599;</a></div></td>
-              </tr>
-              <tr style="background:#f0fdf4;">
-                <td><strong>#4 &#9733; FASTEST</strong><br>Sun Dec 20</td>
-                <td><strong>Pegasus PC 7294</strong> 19:55&rarr;02:40+1<br>Trip.com: £326 (12k) / <strong>£335 (25k)</strong> / <strong>£361 (30k)</strong></td>
-                <td><strong>6h 25m</strong></td>
-                <td><strong>Turkish TK-429</strong> (Mon 21)<br>09:05&rarr;13:55 • <strong>£233 w/ 23 kg OTT</strong> (£215 Tutu)</td>
-                <td><strong>15h 00m</strong><br><span class="text-green">18h 30m d2d</span></td>
-                <td><strong>£593</strong> (25k+23k)<br><span class="text-green">UK cards both legs</span></td>
-                <td><strong>~£714–£754</strong></td>
-                <td><div class="table-links"><a href="https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP" target="_blank" rel="noopener noreferrer" class="btn-link primary">Trip.com 19:55 &#8599;</a><a href="https://www.onetwotrip.com/en-gb/f/search/2112ISTKZN?sc=E&p=1_0_0" target="_blank" rel="noopener noreferrer" class="btn-link primary">Turkish Dec 21 &#8599;</a></div></td>
-              </tr>
-              <tr>
-                <td><strong>#5</strong><br>Sat Dec 19</td>
-                <td><strong>AJet VF 1990</strong> 15:40&rarr;22:35<br><span class="text-red">Spiked!</span> £423 Google / £544 OTT</td>
-                <td>10h 30m</td>
-                <td><strong>Turkish TK-429</strong> (Sun 20)<br>09:05&rarr;13:55 • £237 w/ 23 kg OTT</td>
-                <td><strong>19h 15m</strong><br><span class="text-blue">22h 45m d2d</span></td>
-                <td><strong>~£788–£806</strong><br><span class="text-red">Skip — #6 is cheaper</span></td>
-                <td><strong>~£870–£974</strong></td>
-                <td><div class="table-links"><a href="https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP" target="_blank" rel="noopener noreferrer" class="btn-link">Trip.com Sat 19 &#8599;</a><a href="https://www.onetwotrip.com/en-gb/f/search/2012ISTKZN?sc=E&p=1_0_0" target="_blank" rel="noopener noreferrer" class="btn-link">Turkish Sun 20 &#8599;</a></div></td>
-              </tr>
-              <tr>
-                <td><strong>#6</strong><br>Sat Dec 19</td>
-                <td><strong>AJet VF 5188</strong> 17:45&rarr;00:40+1<br>Trip.com: <strong>£409 (20 kg)</strong> / OTT £417</td>
-                <td>8h 25m</td>
-                <td><strong>Turkish TK-429</strong> (Sun 20)<br>09:05&rarr;13:55 • £237 w/ 23 kg OTT</td>
-                <td><strong>17h 10m</strong><br><span class="text-blue">20h 40m d2d</span></td>
-                <td><strong>£671</strong> (20k+23k)<br><span class="text-green">UK cards both legs</span></td>
-                <td><strong>~£780–£840</strong></td>
-                <td><div class="table-links"><a href="https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP" target="_blank" rel="noopener noreferrer" class="btn-link primary">Trip.com AJet £409 &#8599;</a><a href="https://www.onetwotrip.com/en-gb/f/search/2012ISTKZN?sc=E&p=1_0_0" target="_blank" rel="noopener noreferrer" class="btn-link primary">Turkish Sun 20 &#8599;</a></div></td>
-              </tr>
-            </tbody>
-          </table>
         </div>
-      </div>
-    </section>
 
-    <!-- VIEW 4: Airports, Ruled-Out Hubs & Rules -->
-    <section id="view-extras" class="hidden">
-      <div class="card" style="overflow:hidden; margin-bottom:16px;">
-        <div style="padding:16px 18px; border-bottom:1px solid var(--border);">
-          <strong style="font-size:15px;">Non-Moscow Connectivity for Every Airport Around Almetyevsk (Dec 17–22)</strong>
+        <div class="field">
+          <label for="inp-date">Depart date</label>
+          <input id="inp-date" type="date" value="" min="2026-12-14" max="2027-01-15" />
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Airport &amp; Time Zone</th>
-                <th>Drive to Almetyevsk</th>
-                <th>Reachable WITHOUT Moscow?</th>
-                <th>Non-Moscow Hubs That Connect Here</th>
-                <th>Best Moscow-Free Pick</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="background:#fef2f2;">
-                <td><strong>Bugulma (UUA)</strong><br>UTC+3</td>
-                <td>~50 min (~55 km)</td>
-                <td class="text-red">NO — Moscow VKO only</td>
-                <td>Excluded (0 flights from Istanbul, Dubai, or St Petersburg Dec 18–22)</td>
-                <td>Use Chelny/NBC via St Petersburg or Kazan/Ufa via Istanbul instead</td>
-              </tr>
-              <tr style="background:#f0fdf4;">
-                <td><strong>Chelny / Begishevo (NBC)</strong><br>UTC+3</td>
-                <td class="text-green">~1h 20m (~105 km)</td>
-                <td class="text-green">YES — via St Petersburg (LED)!</td>
-                <td><strong>St Petersburg (LED):</strong> Pobeda (Dec 20 12:00, Dec 22 10:05) &amp; Nordwind (Dec 21 17:00, 8,366 &#8381; w/ 20 kg)</td>
-                <td><strong>Fastest:</strong> Sat 19 RAM&rarr;LED + Pobeda (<strong>18h 45m d2d</strong>)<br><strong>Cheapest:</strong> Sun 20 RAM (£539) + Nordwind (<strong>~£651</strong>, 40–46 kg)</td>
-              </tr>
-              <tr style="background:#f0f9ff;">
-                <td><strong>Izhevsk (IJK)</strong><br>UTC+4</td>
-                <td class="text-blue">~2h 45m (~185 km)</td>
-                <td class="text-green">YES — via St Petersburg (LED)!</td>
-                <td><strong>St Petersburg (LED):</strong> Nordwind &amp; Pobeda daily (10,291–12,240 &#8381; w/ bag)</td>
-                <td>Sat 19 RAM 18:00&rarr;LED (9h 55m, 46 kg) + Nordwind 13:45 LED&rarr;IJK (<strong>21h 55m d2d</strong>, ~£934)</td>
-              </tr>
-              <tr>
-                <td><strong>Kazan (KZN)</strong><br>UTC+3</td>
-                <td>~3h 30m (~265 km)</td>
-                <td class="text-green">YES — 1-stop IST, DXB &amp; LED!</td>
-                <td><strong>Istanbul (IST):</strong> Turkish daily, Nordwind (Dec 18/21), Pobeda (Dec 18/20/21)<br><strong>Dubai (DXB):</strong> Emirates+FlyDubai daily<br><strong>St Petersburg (LED):</strong> 4&times;/day</td>
-                <td><strong>Fastest:</strong> Mon 21 TK+Nordwind (<strong>15h 45m d2d</strong>)<br><strong>Cheapest:</strong> Thu 17 Trip.com+Nordwind (<strong>~£480–£497</strong>)<br><strong>Sat 19 Deal:</strong> Trip.com+Aviasales Pobeda (<strong>~£565–£595</strong>)</td>
-              </tr>
-              <tr>
-                <td><strong>Ufa (UFA)</strong><br>UTC+5</td>
-                <td>~3h 45m (~285 km)</td>
-                <td class="text-green">YES — 1-stop IST &amp; DXB!</td>
-                <td><strong>Istanbul (IST):</strong> Pobeda Sat Dec 19 (10:15) &amp; Tue Dec 22 (09:40)<br><strong>Dubai (DXB):</strong> Emirates+FlyDubai (1 left Dec 20/21!)</td>
-                <td><strong>Cheapest 1-Stop:</strong> Mon 21 Trip.com Pegasus + Tue 22 Pobeda IST&rarr;UFA (<strong>~£607–£626</strong>, <strong>21h 15m d2d</strong>)</td>
-              </tr>
-              <tr>
-                <td><strong>Samara (KUF)</strong><br>UTC+4</td>
-                <td>~3h 45m (~290 km)</td>
-                <td class="text-green">YES — 1-stop DXB &amp; IST!</td>
-                <td><strong>Dubai (DXB):</strong> Emirates+FlyDubai (Sat 19 £1,070! Thu 17 £1,088)<br><strong>Istanbul (IST):</strong> Red Wings Sun Dec 20 (20:30, 35,493 &#8381;)</td>
-                <td><strong>Cheapest 1-Ticket UK Card:</strong> Sat 19 Emirates+FlyDubai (<strong>~£1,220–£1,290</strong>, 23h 30m d2d)</td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="field">
+          <label for="inp-bag">Baggage</label>
+          <select id="inp-bag">
+            <option value="40" selected>40 kg (2 bags)</option>
+            <option value="20">20 kg (1 bag)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inp-maxprice">Max price (£)</label>
+          <input id="inp-maxprice" type="number" value="700" min="100" max="3000" step="50" placeholder="Any" />
+        </div>
+
+        <div class="field">
+          <label for="inp-maxlay">Max layover</label>
+          <select id="inp-maxlay">
+            <option value="720" selected>Up to 12h</option>
+            <option value="480">Up to 8h</option>
+            <option value="600">Up to 10h</option>
+            <option value="9999">Any layover</option>
+          </select>
         </div>
       </div>
 
-      <div class="two-col">
-        <div class="card info-card">
-          <h2>Every Other Non-Moscow Hub Checked &amp; Ruled Out Today</h2>
-          <ul>
-            <li><strong>Belgrade (BEG):</strong> Air Serbia `BEG&rarr;KZN` nonstop still has 7 seats on Sat Dec 19 (20:15, 54,608 &#8381; w/ 23 kg), <strong>BUT</strong> all nonstop `London&rarr;Belgrade` flights on Sat Dec 19 are sold out (you'd have to fly Fri Dec 18 from £222 + 24h+ hotel overnight = £880+ w/ 40 kg).</li>
-            <li><strong>Tbilisi (TBS):</strong> Nonstops exist (`TBS&rarr;KZN` Sat 19/Mon 21 £205; `TBS&rarr;UFA` Mon 21 00:40 £85 w/ 23 kg!), <strong>BUT</strong> Sat 19 easyJet (`10:50 LTN&rarr;19:45 TBS`, £468 base) arrives <em>after</em> Sat 19 `15:15 KZN` (leaving a 29h Tbilisi wait for Mon `00:40 UFA`), Sun 20 BA is £1,578 Business only, and Mon 21 has 0 nonstops.</li>
-            <li><strong>Baku (GYD):</strong> 0 nonstop flights `GYD&rarr;KZN` or `GYD&rarr;UFA` on Dec 20–21 (AZAL shines via St Petersburg `LED` at £500 Mon Dec 21!).</li>
-            <li><strong>Antalya (AYT) &amp; Yerevan (EVN):</strong> 0 nonstops `AYT&rarr;KZN/UFA` and 0 nonstops `EVN&rarr;KZN/UFA` (and `LTN&rarr;EVN` Wizz Air Mon Dec 21 misses Sun Dec 20 `06:05 EVN&rarr;KUF`).</li>
-            <li><strong>Tashkent (TAS) &amp; Sharjah (SHJ):</strong> Uzbekistan Airways `LON&rarr;TAS` sold out Dec 18 &amp; 20; `SHJ&rarr;UFA` has 0 flights; separate `LON&rarr;DXB` + `DXB&rarr;KZN` tickets cost more than the Emirates single ticket.</li>
-          </ul>
+      <!-- Quick date selector chips -->
+      <div class="date-strip" id="date-chips">
+        <button class="date-chip active" data-date="">Any (Dec 17–20)</button>
+        <button class="date-chip" data-date="2026-12-17">Thu 17 Dec</button>
+        <button class="date-chip" data-date="2026-12-18">Fri 18 Dec</button>
+        <button class="date-chip" data-date="2026-12-19">Sat 19 Dec</button>
+        <button class="date-chip" data-date="2026-12-20">Sun 20 Dec</button>
+      </div>
+
+      <!-- Live search launcher for ANY chosen date / destination -->
+      <div class="live-bar" id="live-bar"></div>
+    </div>
+  </header>
+
+  <!-- MAIN LIST AREA -->
+  <main class="main">
+    <div class="wrap">
+
+      <!-- Sort + Clean toggles + Add My Own -->
+      <div class="controls">
+        <div class="sort-tabs" id="sort-tabs">
+          <button class="sort-btn active" data-sort="best">Best</button>
+          <button class="sort-btn" data-sort="price">Cheapest</button>
+          <button class="sort-btn" data-sort="fast">Fastest</button>
+          <button class="sort-btn" data-sort="layover">Short layover</button>
+          <button class="sort-btn" data-sort="saved">Saved (<span id="saved-count">0</span>)</button>
         </div>
 
-        <div class="card info-card">
-          <h2>How to Book Trip.com + Aviasales (And 40 kg Baggage Tip)</h2>
-          <ul>
-            <li><strong>Step 1 — Leg 1 (UK Card):</strong> Book `STN&rarr;SAW` on <strong>Trip.com (`uk.trip.com`)</strong> selecting <strong>Comfort Flex (30 kg checked + 8 kg cabin)</strong> — e.g. £319 Thu 17, £386 Sat 19, £361 Sun 20, £335 Mon 21. Then log into <code>flypgs.com</code> "Manage Booking" with your Pegasus PNR to add <strong>+10 kg</strong> (~£15–£20) so you have <strong>40 kg checked + 8 kg cabin</strong> split across 2 bags (max 32 kg per bag).</li>
-            <li><strong>Step 2 — Leg 2 (Istanbul &rarr; Kazan / Ufa):</strong>
-              <br>&bull; <strong>Russian MIR card (cheapest!):</strong> Book Pobeda on <strong>Aviasales / Kupibilet (£115 w/ 20 kg!)</strong> or Nordwind on <strong>Tutu.ru (£93 Fri 18 / £129 Mon 21 w/ 20 kg!)</strong>, then add a 2nd 20 kg bag directly on the airline's Manage Booking (~£28–£45).
-              <br>&bull; <strong>UK Visa / Mastercard only:</strong> Filter by <code>UK Cards Only</code> above — pick <strong>Turkish TK-429 via OneTwoTrip EN (£233–£237 w/ 23 kg)</strong> or an <strong>Emirates+FlyDubai single ticket</strong>!</li>
-            <li><strong>Istanbul SAW &rarr; IST Transfer:</strong> Take the direct <strong>Havaist HVIST-13</strong> shuttle bus or taxi (~1.5–2h, ~£25). UK &amp; Russian passports are visa-free in Turkey.</li>
-          </ul>
+        <div class="right-actions">
+          <label class="toggle-pill on" id="pill-nomoscow">
+            <input type="checkbox" id="chk-nomoscow" checked /> No Moscow
+          </label>
+          <label class="toggle-pill" id="pill-ukcard">
+            <input type="checkbox" id="chk-ukcard" /> UK cards only
+          </label>
+          <button class="add-btn" id="btn-toggle-add">+ Add my own</button>
         </div>
       </div>
-    </section>
 
-    <footer>
-      100% Moscow-free audit (live Sunday, Dec 13, 2026) across 5 reachable Almetyevsk-area airports, Dec 17–20 departures, Trip.com, Aviasales, Tutu.ru, OneTwoTrip, and Google Flights.
-    </footer>
-  </div>
+      <!-- Add My Own Flight Form (hidden until tapped) -->
+      <section class="composer hidden" id="composer">
+        <div class="composer-head">
+          <strong>Add your own flight or custom combo</strong>
+          <button class="reset-link" id="btn-close-add">Close</button>
+        </div>
+        <form id="add-form" class="form-grid">
+          <div class="f-group">
+            <label>Date</label>
+            <input type="date" id="c-date" value="2026-12-19" required />
+          </div>
+          <div class="f-group">
+            <label>From (London)</label>
+            <select id="c-from">
+              <option value="STN">STN (Stansted)</option>
+              <option value="LGW">LGW (Gatwick)</option>
+              <option value="LHR">LHR (Heathrow)</option>
+              <option value="LTN">LTN (Luton)</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>To (Russia)</label>
+            <select id="c-to">
+              <option value="KZN">KZN (Kazan · 3.5h)</option>
+              <option value="NBC">NBC (Chelny · 1h 20m)</option>
+              <option value="UUA">UUA (Bugulma · 50m)</option>
+              <option value="IJK">IJK (Izhevsk · 2h 45m)</option>
+              <option value="UFA">UFA (Ufa · 3h 45m)</option>
+              <option value="KUF">KUF (Samara · 3h 45m)</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>Total Price (£)</label>
+            <input type="number" id="c-price" placeholder="e.g. 540" required />
+          </div>
+          <div class="f-group">
+            <label>Depart Time</label>
+            <input type="text" id="c-dep" placeholder="23:20" required />
+          </div>
+          <div class="f-group">
+            <label>Arrive Time</label>
+            <input type="text" id="c-arr" placeholder="20:25" required />
+          </div>
+          <div class="f-group">
+            <label>Total Flight Time (hrs)</label>
+            <input type="number" id="c-dur" step="0.25" placeholder="18" required />
+          </div>
+          <div class="f-group">
+            <label>Layover (hrs &amp; city)</label>
+            <input type="text" id="c-lay" placeholder="9.5h IST" required />
+          </div>
+          <div class="f-group half">
+            <label>Airlines</label>
+            <input type="text" id="c-air" placeholder="e.g. Pegasus + Pobeda" required />
+          </div>
+          <div class="f-group half">
+            <label>Booking Link (optional)</label>
+            <input type="url" id="c-url" placeholder="https://..." />
+          </div>
+          <div class="f-group full">
+            <label>Note (optional)</label>
+            <input type="text" id="c-note" placeholder="e.g. Trip.com £360 + Aviasales £115" />
+          </div>
+          <div class="f-group full composer-foot">
+            <button type="submit" class="cta-btn" style="width:auto;">Save to List</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Result count & quick reset -->
+      <div class="result-meta">
+        <span id="result-count">Loading flights…</span>
+        <button class="reset-link" id="btn-show-all">Show all prices &amp; layovers</button>
+      </div>
+
+      <!-- Ticket List -->
+      <div class="list" id="flight-list"></div>
+
+    </div>
+  </main>
 
   <script>
-    const ROUTES = [
+    const DRIVE_MIN = { UUA: 50, NBC: 80, IJK: 165, KZN: 210, UFA: 225, KUF: 225 };
+    const DRIVE_TXT = { UUA: "50m", NBC: "1h 20m", IJK: "2h 45m", KZN: "3h 30m", UFA: "3h 45m", KUF: "3h 45m" };
+    const CITY_NAME = { UUA: "Bugulma", NBC: "Chelny", IJK: "Izhevsk", KZN: "Kazan", UFA: "Ufa", KUF: "Samara" };
+    const TUTU_SLUG = { KZN: ["Kazan", 33], UFA: ["Ufa", 93], KUF: ["Samara", 74], NBC: ["Nijnekamsk", 537], IJK: ["Ijevsk", 30], UUA: ["Bugulma", 20] };
+
+    const BASE_FLIGHTS = [
       {
-        "id": 1,
-        "rank": 1,
-        "depDate": "Dec 18",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "⚡ NEW ANTALYA! 3h 55m SAME AIRPORT AYT • 16h 05m TOTAL",
-        "badgeType": "success",
-        "routeTitle": "Jet2 (Fri 07:30 LON → 14:50 AYT) + Southwind 2S-23 18:45 AYT → KZN",
-        "dates": "Fri Dec 18 07:30 → Fri Dec 18 23:05 KZN (Same Day!)",
-        "stops": 1,
-        "sameAirport": true,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 755,
-        "flightLabel": "12h 35m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 965,
-        "doorLabel": "16h 05m",
-        "layoverLabel": "ONLY 3h 55m inside Antalya Airport (AYT) — ZERO bus, same-day!",
-        "totalMin": 792,
-        "totalMax": 862,
-        "totalDisplay": "~£792–£862 (40 kg) / £592 (10 kg)",
-        "bagSummary": "⚠ Southwind charter includes 10 kg only — confirm +30 kg fee (~€5–€8/kg)!",
-        "leg1": {
-          "title": "Leg 1: Jet2 Nonstop LON → Antalya AYT (Fri Dec 18)",
-          "schedule": "Fri 18 07:30 LON → 14:50 AYT (4h 20m)",
-          "price": "£484 base + ~£80 for 2×22 kg (44 kg) checked + 10 kg cabin incl.",
-          "bag": "Jet2 is very generous with 2×22 kg checked bags online"
+        id: "sat19-peg-pob",
+        rank: 1,
+        dateISO: "2026-12-19",
+        dateTxt: "Sat 19 Dec",
+        from: "STN", to: "KZN",
+        dep: "23:20", arr: "20:25", nextDay: "+1",
+        airlines: "Pegasus + Pobeda",
+        tag: "Best value", tagType: "green",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1085, layoverMin: 595, layoverTxt: "9h 55m · SAW→IST",
+        price40: 580, price20: 513,
+        leg1: {
+          title: "Pegasus PC 1174 · 23:20 STN → 06:05 SAW (3h 45m)",
+          desc: "Trip.com: £360 Saver (25 kg) or £386 Comfort Flex (30 kg + 8 kg cabin) + ~£18 extra 10 kg",
+          btn: "Trip.com £360–£386",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Southwind Airlines 2S-23 Nonstop AYT → KZN (Same Airport AYT)",
-          "schedule": "Fri 18 18:45 AYT → 23:05 KZN (4h 20m • Charter)",
-          "price": "11,666 ₽ (~£108) w/ 10 kg checked + 8 kg cabin (+ ~£120–£190 est. for +30 kg excess)",
-          "bag": "ONLY Fri Dec 18 & Tue Dec 22 fly nonstop AYT→KZN (0 nonstops Sat/Sun/Mon!)"
-        },
-        "note": "BRAND NEW ANTALYA FIND! Fastest affordable route (3h 55m layover, 12h 35m fly, 16h 05m door-to-door!). Just double-check Southwind charter excess-baggage rules for 40 kg before booking!",
-        "links": [
-          {
-            "label": "Book Jet2 Fri 18 LON→AYT (£484)",
-            "url": "https://www.google.com/travel/flights?hl=en-GB&curr=GBP&q=Flights%20from%20London%20to%20Antalya%20on%202026-12-18%20one%20way%20nonstop",
-            "primary": true
-          },
-          {
-            "label": "Book Southwind Fri 18 (Tutu £108)",
-            "url": "https://avia.tutu.ru/f/Antalya/Kazan/?class=Y&travelers=1&route[0]=124-18122026-33",
-            "primary": true
-          }
-        ],
-        "layoverMin": 235
+        transfer: "9h 55m in Istanbul — take Havaist HVIST-13 bus or taxi SAW → IST (~1.5–2h, ~£25).",
+        leg2: {
+          title: "Pobeda DP-974 · 16:00 IST → 20:25 KZN (4h 25m)",
+          desc: "Aviasales / Kupibilet: £115 WITH 20 kg bag included (£145 on Tutu) + ~£40 for 2nd 20 kg bag.",
+          btn: "Aviasales £115",
+          url: "https://www.aviasales.ru/search/IST2012KZN1",
+          btn2: "Tutu backup",
+          url2: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-20122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 2,
-        "rank": 2,
-        "depDate": "Dec 20",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "⚡ FASTEST UK-CARD 1-STOP! • 18h 30m DOOR-TO-DOOR",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 19:55 STN (Trip.com £335–£361) + Turkish TK-429 (UK Cards)",
-        "dates": "Sun Dec 20 19:55 → Mon Dec 21 13:55 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": true,
-        "flightMin": 900,
-        "flightLabel": "15h 00m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1110,
-        "doorLabel": "18h 30m",
-        "layoverLabel": "6h 25m night SAW→IST transfer (02:40→09:05) — 1 stop",
-        "totalMin": 696,
-        "totalMax": 754,
-        "totalDisplay": "~£696–£754",
-        "bagSummary": "40 kg (~£696 w/ Tutu £215 • ~£714 OTT UK card • £575–£593 w/ 1 bag!)",
-        "leg1": {
-          "title": "Leg 1: Pegasus PC 7294 STN → SAW via Trip.com (Sun Dec 20)",
-          "schedule": "Sun 20 19:55 STN → Mon 21 02:40 SAW (3h 45m)",
-          "price": "£335 Saver (25 kg) / £361 Comfort Flex (30 kg + 8 kg cabin) + ~£15 (+10 kg) + £25 bus",
-          "bag": "Trip.com saves £33 vs Pegasus direct!"
+        id: "sun20-peg-tk",
+        rank: 2,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "KZN",
+        dep: "19:55", arr: "13:55", nextDay: "+1",
+        airlines: "Pegasus + Turkish",
+        tag: "Shortest layover under £700", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: true, sameAirport: false,
+        flightMin: 900, layoverMin: 385, layoverTxt: "6h 25m · SAW→IST",
+        price40: 696, price20: 575,
+        leg1: {
+          title: "Pegasus PC 7294 · 19:55 STN → 02:40 SAW (3h 45m)",
+          desc: "Trip.com: £335 Saver (25 kg) / £361 Comfort Flex (30 kg + 8 kg cabin) + ~£15 extra 10 kg.",
+          btn: "Trip.com £335–£361",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Turkish Airlines TK-429 IST → KZN (Mon Dec 21)",
-          "schedule": "Mon 21 09:05 IST → 13:55 KZN (4h 50m)",
-          "price": "£233 w/ 23 kg OTT (£215 Tutu) + ~£80–£120 +17 kg = ~£313–£353",
-          "bag": "Zero Russian MIR card needed!"
-        },
-        "note": "Fastest UK-card-only 1-stop combo (15h 00m flying / 18h 30m door-to-door to Almetyevsk!).",
-        "links": [
-          {
-            "label": "Book Trip.com Sun 20 (£335–£361)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Turkish Mon 21 (OTT £233)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/2112ISTKZN?sc=E&p=1_0_0",
-            "primary": true
-          },
-          {
-            "label": "Turkish Tutu (£215 MIR)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0",
-            "primary": false
-          }
-        ],
-        "layoverMin": 385
+        transfer: "6h 25m total — ~2h night bus SAW → IST leaves only ~3.5h waiting at IST.",
+        leg2: {
+          title: "Turkish TK-429 · 09:05 IST → 13:55 KZN (4h 50m)",
+          desc: "£215 on Tutu (MIR card, 23 kg) or £233 on OneTwoTrip (UK card, 23 kg) + ~£80 extra 17 kg.",
+          btn: "OneTwoTrip £233 (UK card)",
+          url: "https://www.onetwotrip.com/en-gb/f/search/2112ISTKZN?sc=E&p=1_0_0",
+          btn2: "Tutu £215 (MIR)",
+          url2: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 3,
-        "rank": 3,
-        "depDate": "Dec 19",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "★ YOUR SCREENSHOT DEAL! TRIP.COM £386 + AVIASALES £115",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 23:20 STN (Trip.com) + Pobeda Sun 16:00 IST → KZN (Aviasales)",
-        "dates": "Sat Dec 19 23:20 → Sun Dec 20 20:25 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1085,
-        "flightLabel": "18h 05m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1295,
-        "doorLabel": "21h 35m",
-        "layoverLabel": "9h 55m SAW→IST transfer (06:05→16:00) — 1 stop",
-        "totalMin": 565,
-        "totalMax": 595,
-        "totalDisplay": "~£565–£595",
-        "bagSummary": "40 kg (£500–£526 w/ 25–30 kg + 20 kg!) • Under 22h door-to-door!",
-        "leg1": {
-          "title": "Leg 1: Pegasus PC 1174 STN → SAW via Trip.com (Sat Dec 19)",
-          "schedule": "Sat 19 23:20 STN → Sun 20 06:05 SAW (3h 45m)",
-          "price": "£347 (12 kg) / £360 Saver (25 kg) / £386 Comfort Flex (30 kg + 8 kg cabin) + ~£18 (+10 kg) + £25 bus",
-          "bag": "Comfort Flex £386 saves £48 vs Pegasus direct & includes free 1st change!"
+        id: "thu17-peg23-n4",
+        rank: 3,
+        dateISO: "2026-12-17",
+        dateTxt: "Thu 17 Dec",
+        from: "STN", to: "KZN",
+        dep: "23:20", arr: "21:45", nextDay: "+1",
+        airlines: "Pegasus + Nordwind",
+        tag: "Cheapest under 12h", tagType: "green",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1165, layoverMin: 670, layoverTxt: "11h 10m · SAW→IST",
+        price40: 538, price20: 478,
+        leg1: {
+          title: "Pegasus · 23:20 STN → 06:05 SAW (3h 45m)",
+          desc: "Trip.com / Pegasus ~£365 (25–30 kg) + ~£18 extra 10 kg.",
+          btn: "Trip.com Thu 17",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-17&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Pobeda DP-974 IST → KZN via Aviasales / Kupibilet (Sun Dec 20)",
-          "schedule": "Sun 20 16:00 IST → 20:25 KZN (4h 25m)",
-          "price": "£115 WITH 20 KG BAG on Aviasales/Kupibilet (£145 Tutu) + ~£35–£50 2nd 20 kg bag = ~£150–£165",
-          "bag": "2×20 kg (40 kg) checked; strict 36×30×27 cm Pobeda cabin sizer"
-        },
-        "note": "EXACT COMBO FROM YOUR SCREENSHOTS! Saves ~£75–£90 vs Pegasus direct + Tutu and reaches Almetyevsk in just 21h 35m door-to-door!",
-        "links": [
-          {
-            "label": "Book Trip.com Sat 19 (£347–£386)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Aviasales Sun 20 (£115 20 kg)",
-            "url": "https://www.aviasales.ru/search/IST2012KZN1",
-            "primary": true
-          },
-          {
-            "label": "Tutu.ru Backup (Sun 20)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-20122026-33&ff-b-transfers_count=transfers_0",
-            "primary": false
-          }
-        ],
-        "layoverMin": 595
+        transfer: "11h 10m daytime in Istanbul — Havaist bus SAW → IST (~£25).",
+        leg2: {
+          title: "Nordwind N4-1016 · 17:15 IST → 21:45 KZN (4h 30m)",
+          desc: "ONLY 9,993 ₽ (£93) w/ 20 kg bag on Tutu + ~£35 for 2nd 20 kg bag.",
+          btn: "Tutu £93 (20 kg)",
+          url: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 4,
-        "rank": 4,
-        "depDate": "Dec 19",
-        "dest": "NBC",
-        "destName": "Chelny / NBC",
-        "country": "Morocco/LED",
-        "badge": "★ NEW! CLOSEST TO ALMETYEVSK (NO MOSCOW!) • 18h 45m",
-        "badgeType": "success",
-        "routeTitle": "Royal Air Maroc (18:00 → LED, 9h 55m) + Pobeda 12:00 LED → Chelny NBC",
-        "dates": "Sat Dec 19 18:00 → Sun Dec 20 14:25 NBC",
-        "stops": 2,
-        "sameAirport": true,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1045,
-        "flightLabel": "17h 25m",
-        "driveMin": 80,
-        "driveLabel": "1h 20m",
-        "doorMin": 1125,
-        "doorLabel": "18h 45m",
-        "layoverLabel": "50m CMN + 5h 05m same airport St Petersburg (LED)",
-        "totalMin": 930,
-        "totalMax": 960,
-        "totalDisplay": "~£930–£960",
-        "bagSummary": "40–46 kg • Lands right in Naberezhnye Chelny (1h 20m drive!), ZERO Moscow!",
-        "leg1": {
-          "title": "Leg 1: Royal Air Maroc LON → CMN → St Petersburg LED (Sat Dec 19)",
-          "schedule": "Sat 19 18:00 LON → CMN (50m) → Sun 20 06:55 LED (9h 55m!)",
-          "price": "£786 Google Flights (46 kg = 2×23 kg included!)",
-          "bag": "Zero Moscow layover — arrives St Petersburg Pulkovo (LED)"
+        id: "sun20-ajet-tk",
+        rank: 4,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "KZN",
+        dep: "17:45", arr: "13:55", nextDay: "+1",
+        airlines: "AJet + Turkish",
+        tag: "UK cards both legs", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: true, sameAirport: false,
+        flightMin: 1030, layoverMin: 505, layoverTxt: "8h 25m · SAW→IST",
+        price40: 675, price20: 560,
+        leg1: {
+          title: "AJet · 17:45 STN → 00:40 SAW (3h 55m)",
+          desc: "£267 base on Google Flights + ~£35 (20 kg) or ~£75 (40 kg).",
+          btn: "Google £267 base",
+          url: "https://www.google.com/travel/flights/search?tfs=CBwQAhorEgoyMDI2LTEyLTIwKABqDAgCEggvbS8wNGpwbHINCAMSCS9tLzA5OTQ5bUABSAFwAYIBCwj___________8BmAEC&hl=en-GB&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Pobeda LED → Begishevo / Chelny NBC (Same Airport LED)",
-          "schedule": "Sun 20 12:00 LED → 14:25 NBC (2h 25m)",
-          "price": "~£144–£174 (8,312 ₽ 10 kg → add 2×20 kg bags online)",
-          "bag": "Lands 1h 20m from Almetyevsk at 14:25 afternoon!"
-        },
-        "note": "BRAND NEW MOSCOW-FREE ROUTE RIGHT INTO NABEREZHNYE CHELNY! Reaches Almetyevsk in 18h 45m door-to-door without setting foot in Moscow.",
-        "links": [
-          {
-            "label": "Book RAM Sat 19→LED (Google £786)",
-            "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTE5agwIAhIIL20vMDRqcGxyDAgDEggvbS8wNnByNkABSAFwAYIBCwj___________8BmAEC&hl=en&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book LED→NBC Sun 20 (Tutu)",
-            "url": "https://avia.tutu.ru/f/Sankt-peterburg/Nijnekamsk/?class=Y&travelers=1&route[0]=75-20122026-537&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 355
+        transfer: "8h 25m overnight SAW → IST (~£25 bus/taxi).",
+        leg2: {
+          title: "Turkish TK-429 · 09:05 IST → 13:55 KZN (4h 50m)",
+          desc: "£215 Tutu (MIR, 23 kg) or £233 OneTwoTrip (UK card, 23 kg) + ~£80 extra 17 kg.",
+          btn: "OneTwoTrip £233",
+          url: "https://www.onetwotrip.com/en-gb/f/search/2112ISTKZN?sc=E&p=1_0_0",
+          btn2: "Tutu £215",
+          url2: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 5,
-        "rank": 5,
-        "depDate": "Dec 20",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "CHEAPEST UK-CARD 1-STOP! • 20h 40m DOOR-TO-DOOR",
-        "badgeType": "success",
-        "routeTitle": "AJet (17:45 STN, £267!) + Turkish TK-429 (UK Cards Both Legs)",
-        "dates": "Sun Dec 20 17:45 → Mon Dec 21 13:55 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": true,
-        "flightMin": 1030,
-        "flightLabel": "17h 10m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1240,
-        "doorLabel": "20h 40m",
-        "layoverLabel": "8h 25m overnight SAW→IST transfer (00:40→09:05)",
-        "totalMin": 655,
-        "totalMax": 735,
-        "totalDisplay": "~£655–£735",
-        "bagSummary": "40 kg checked • UK Visa/Mastercard work on BOTH legs!",
-        "leg1": {
-          "title": "Leg 1: AJet STN → SAW (Sun Dec 20 — £267 Base!)",
-          "schedule": "Sun 20 17:45 STN → Mon 21 00:40 SAW (3h 55m)",
-          "price": "£267 base + ~£65–£90 for 40 kg + ~£25 SAW→IST",
-          "bag": "2×20 kg checked"
+        id: "thu17-peg17-tk",
+        rank: 5,
+        dateISO: "2026-12-17",
+        dateTxt: "Thu 17 Dec",
+        from: "STN", to: "KZN",
+        dep: "17:25", arr: "13:55", nextDay: "+1",
+        airlines: "Pegasus + Turkish",
+        tag: "UK cards both legs", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: true, sameAirport: false,
+        flightMin: 1050, layoverMin: 535, layoverTxt: "8h 55m · SAW→IST",
+        price40: 665, price20: 540,
+        leg1: {
+          title: "Pegasus · 17:25 STN → 00:10 SAW (3h 45m)",
+          desc: "Trip.com: £292 Saver (25 kg) / £319 Comfort Flex (30 kg) + ~£15 extra 10 kg.",
+          btn: "Trip.com £292–£319",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-17&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Turkish Airlines TK-429 IST → KZN (Mon Dec 21)",
-          "schedule": "Mon 21 09:05 IST → 13:55 KZN (4h 50m)",
-          "price": "£233 w/ 23 kg OTT (£215 Tutu) + ~£80–£120 +17 kg",
-          "bag": "No Russian MIR card needed"
-        },
-        "note": "Cheapest Sun Dec 20 UK-card-only 1-stop route (under 21h door-to-door!).",
-        "links": [
-          {
-            "label": "Book AJet Sun 20 (Google £267)",
-            "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhorEgoyMDI2LTEyLTIwKABqDAgCEggvbS8wNGpwbHINCAMSCS9tLzA5OTQ5bUABSAFwAYIBCwj___________8BmAEC&hl=en-GB&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Turkish Mon 21 (OTT £233)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/2112ISTKZN?sc=E&p=1_0_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 505
+        transfer: "8h 55m overnight SAW → IST (~£25).",
+        leg2: {
+          title: "Turkish TK-429 · 09:05 IST → 13:55 KZN (4h 50m)",
+          desc: "£215 Tutu (23 kg) / £233 OneTwoTrip (UK card, 23 kg) + ~£80 extra 17 kg.",
+          btn: "OneTwoTrip Fri 18",
+          url: "https://www.onetwotrip.com/en-gb/f/search/1812ISTKZN?sc=E&p=1_0_0",
+          btn2: "Tutu £215",
+          url2: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 6,
-        "rank": 6,
-        "depDate": "Dec 17",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "THU 17 UK CARDS! • TRIP.COM £292–£319 • 21h 00m d2d",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 17:25 STN (Trip.com) + Turkish Fri 09:05 IST → KZN (UK Cards)",
-        "dates": "Thu Dec 17 17:25 → Fri Dec 18 13:55 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": true,
-        "flightMin": 1050,
-        "flightLabel": "17h 30m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1260,
-        "doorLabel": "21h 00m",
-        "layoverLabel": "8h 55m overnight SAW→IST transfer (00:10→09:05)",
-        "totalMin": 655,
-        "totalMax": 713,
-        "totalDisplay": "~£655–£713",
-        "bagSummary": "40 kg (£550 w/ 25+23 kg!) • Cheapest Thu 17 UK-card 1-stop!",
-        "leg1": {
-          "title": "Leg 1: Pegasus STN → SAW via Trip.com (Thu Dec 17)",
-          "schedule": "Thu 17 17:25 STN → Fri 18 00:10 SAW (3h 45m)",
-          "price": "£292 Saver (25 kg) / £319 Comfort Flex (30 kg + 8 kg cabin) + ~£15 (+10 kg) + £25 bus",
-          "bag": "40 kg checked + 8 kg cabin"
+        id: "sun20-peg23-pob",
+        rank: 6,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "KZN",
+        dep: "23:20", arr: "20:25", nextDay: "+1",
+        airlines: "Pegasus + Pobeda",
+        tag: "6 seats left", tagType: "amber",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1085, layoverMin: 590, layoverTxt: "9h 50m · SAW→IST",
+        price40: 605, price20: 535,
+        leg1: {
+          title: "Pegasus PC 1174 · 23:20 STN → 06:05 SAW (3h 45m)",
+          desc: "Trip.com £371 (12 kg) / ~£410 (30 kg) + ~£18 extra 10 kg.",
+          btn: "Trip.com Sun 20",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Turkish Airlines TK-429 IST → KZN (Fri Dec 18)",
-          "schedule": "Fri 18 09:05 IST → 13:55 KZN (4h 50m)",
-          "price": "£233 OTT (£215 Tutu) w/ 23 kg + ~£80–£120 +17 kg",
-          "bag": "UK Visa/Mastercard accepted on both Trip.com & OneTwoTrip"
-        },
-        "note": "Super clean Thu Dec 17 UK-card option — 17h 30m flight / 21h 00m door-to-door to Almetyevsk!",
-        "links": [
-          {
-            "label": "Book Trip.com Thu 17 (£292–£319)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-17&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Turkish Fri 18 (OTT)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/1812ISTKZN?sc=E&p=1_0_0",
-            "primary": true
-          },
-          {
-            "label": "Turkish Tutu (£215 MIR)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0",
-            "primary": false
-          }
-        ],
-        "layoverMin": 535
+        transfer: "9h 50m daytime SAW → IST (~£25 bus).",
+        leg2: {
+          title: "Pobeda DP-974 · 15:55 IST → 20:25 KZN (4h 30m · 6 left)",
+          desc: "~£115 on Aviasales / £145 on Tutu (20 kg) + ~£40 for 2nd 20 kg bag.",
+          btn: "Aviasales Mon 21",
+          url: "https://www.aviasales.ru/search/IST2112KZN1",
+          btn2: "Tutu backup",
+          url2: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 7,
-        "rank": 7,
-        "depDate": "Dec 17",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "THU 17 FASTER 1-STOP • 22h 55m d2d",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 23:20 STN (Thu 17) + Nordwind Fri 17:15 IST → KZN",
-        "dates": "Thu Dec 17 23:20 → Fri Dec 18 21:45 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1165,
-        "flightLabel": "19h 25m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1375,
-        "doorLabel": "22h 55m",
-        "layoverLabel": "11h 10m daytime SAW→IST transfer (06:05→17:15)",
-        "totalMin": 525,
-        "totalMax": 550,
-        "totalDisplay": "~£525–£550",
-        "bagSummary": "40 kg checked • Cuts 6 hours off #2 by leaving 23:20 Thu!",
-        "leg1": {
-          "title": "Leg 1: Pegasus STN → SAW (Thu Dec 17 23:20)",
-          "schedule": "Thu 17 23:20 STN → Fri 18 06:05 SAW (3h 45m)",
-          "price": "~£380–£388 w/ 40 kg (Trip.com/Pegasus) + £25 bus",
-          "bag": "40 kg checked + 8 kg cabin"
+        id: "sun20-peg22-pob",
+        rank: 7,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "KZN",
+        dep: "22:10", arr: "20:25", nextDay: "+1",
+        airlines: "Pegasus + Pobeda",
+        tag: "6 seats left", tagType: "amber",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1155, layoverMin: 660, layoverTxt: "11h 00m · SAW→IST",
+        price40: 585, price20: 515,
+        leg1: {
+          title: "Pegasus PC 7024 · 22:10 STN → 04:55 SAW (3h 45m)",
+          desc: "Trip.com £352 (12 kg) / ~£390 (30 kg) + ~£18 extra 10 kg.",
+          btn: "Trip.com Sun 20",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Nordwind N4-1016 IST → KZN (Fri Dec 18)",
-          "schedule": "Fri 18 17:15 IST → 21:45 KZN (4h 30m)",
-          "price": "~£121–£138 (Оптимум 20 kg 9,993 ₽ / £93 + £28–£45 2nd 20 kg)",
-          "bag": "2×20 kg checked + 10 kg cabin"
-        },
-        "note": "Great Thu Dec 17 night flight — skips the overnight Istanbul wait and lands Kazan Friday evening for ~£525–£550.",
-        "links": [
-          {
-            "label": "Book Trip.com Thu 17",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-17&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Nordwind Fri 18 (Tutu £93)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 670
+        transfer: "11h 00m SAW → IST (~£25 bus).",
+        leg2: {
+          title: "Pobeda DP-974 · 15:55 IST → 20:25 KZN (4h 30m · 6 left)",
+          desc: "~£115 on Aviasales / £145 on Tutu (20 kg) + ~£40 for 2nd 20 kg bag.",
+          btn: "Aviasales Mon 21",
+          url: "https://www.aviasales.ru/search/IST2112KZN1",
+          btn2: "Tutu backup",
+          url2: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 8,
-        "rank": 8,
-        "depDate": "Dec 20",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "YOUR TABLE #3 (TRIP.COM) • 21h 35m DOOR-TO-DOOR",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 23:20 STN (Trip.com) + Pobeda Mon 15:55 IST → KZN",
-        "dates": "Sun Dec 20 23:20 → Mon Dec 21 20:25 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1085,
-        "flightLabel": "18h 05m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1295,
-        "doorLabel": "21h 35m",
-        "layoverLabel": "9h 50m daytime SAW→IST transfer (06:05→15:55)",
-        "totalMin": 585,
-        "totalMax": 635,
-        "totalDisplay": "~£585–£635",
-        "bagSummary": "40 kg (~£525–£555 w/ 1 bag) • Under 22h door-to-door!",
-        "leg1": {
-          "title": "Leg 1: Pegasus PC 1174 STN → SAW via Trip.com (Sun Dec 20)",
-          "schedule": "Sun 20 23:20 STN → Mon 21 06:05 SAW (3h 45m)",
-          "price": "£371 (12 kg) / ~£410 (30 kg) + ~£18 (+10 kg) + £25 bus",
-          "bag": "Arrives SAW at 06:05 AM — easy morning bus to IST"
+        id: "fri18-peg-pob-ufa",
+        rank: 8,
+        dateISO: "2026-12-18",
+        dateTxt: "Fri 18 Dec",
+        from: "STN", to: "UFA",
+        dep: "15:40", arr: "16:30", nextDay: "+1",
+        airlines: "Pegasus + Pobeda",
+        tag: "Direct to Ufa", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1190, layoverMin: 710, layoverTxt: "11h 50m · SAW→IST",
+        price40: 695, price20: 610,
+        leg1: {
+          title: "Pegasus · 15:40 STN → 22:25 SAW (3h 45m)",
+          desc: "Trip.com £348 checked-bag list (~£395 for 30 kg) + ~£18 extra 10 kg.",
+          btn: "Trip.com Fri 18",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-18&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Pobeda DP-974 IST → KZN (Mon Dec 21 — 6 seats left!)",
-          "schedule": "Mon 21 15:55 IST → 20:25 KZN (4h 30m)",
-          "price": "~£115 Aviasales / £145 Tutu (20 kg) + ~£35–£50 2nd 20 kg",
-          "bag": "2×20 kg checked"
-        },
-        "note": "Sunday night twin of your Sat Dec 19 screenshot (#3) — same crisp 21h 35m door-to-door time!",
-        "links": [
-          {
-            "label": "Book Trip.com Sun 20 (£371+)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Aviasales Mon 21",
-            "url": "https://www.aviasales.ru/search/IST2112KZN1",
-            "primary": true
-          },
-          {
-            "label": "Tutu.ru Backup (Mon 21)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0",
-            "primary": false
-          }
-        ],
-        "layoverMin": 590
+        transfer: "11h 50m overnight SAW → IST (~£25).",
+        leg2: {
+          title: "Pobeda DP-978 · 10:15 IST → 16:30 UFA (4h 15m)",
+          desc: "22,049 ₽ (£204) w/ 20 kg on Tutu + ~£50 for 2nd 20 kg bag (check Aviasales too).",
+          btn: "Tutu IST→UFA",
+          url: "https://avia.tutu.ru/f/Stambul/Ufa/?class=Y&travelers=1&route[0]=419-19122026-93&ff-b-transfers_count=transfers_0",
+          btn2: "Aviasales",
+          url2: "https://www.aviasales.ru/search/IST1912UFA1"
+        }
       },
       {
-        "id": 9,
-        "rank": 9,
-        "depDate": "Dec 20",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "YOUR TABLE #1 (TRIP.COM + AVIASALES) • 6 LEFT",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 22:10 STN (Trip.com) + Pobeda Mon 15:55 IST → KZN",
-        "dates": "Sun Dec 20 22:10 → Mon Dec 21 20:25 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1155,
-        "flightLabel": "19h 15m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1365,
-        "doorLabel": "22h 45m",
-        "layoverLabel": "11h 00m SAW→IST transfer (04:55→15:55)",
-        "totalMin": 565,
-        "totalMax": 615,
-        "totalDisplay": "~£565–£615",
-        "bagSummary": "40 kg (~£505–£535 w/ 25–30 kg + 20 kg) • 23:20 STN is 1h 10m faster!",
-        "leg1": {
-          "title": "Leg 1: Pegasus PC 7024 STN → SAW via Trip.com (Sun Dec 20)",
-          "schedule": "Sun 20 22:10 STN → Mon 21 04:55 SAW (3h 45m)",
-          "price": "£352 (12 kg) / ~£390 (30 kg) + ~£18 (+10 kg) + £25 bus",
-          "bag": "23:20 STN (#11) is 21h 35m door-to-door for +£19"
+        id: "fri18-antalya",
+        rank: 9,
+        dateISO: "2026-12-18",
+        dateTxt: "Fri 18 Dec",
+        from: "LON", to: "KZN",
+        dep: "07:30", arr: "23:05", nextDay: "",
+        airlines: "Jet2 + Southwind",
+        tag: "Fastest · Same airport AYT", tagType: "green",
+        stops: 1, via: "AYT", viaMoscow: false, ukCards: false, sameAirport: true,
+        flightMin: 755, layoverMin: 235, layoverTxt: "3h 55m · Same airport AYT",
+        price40: 825, price20: 660,
+        leg1: {
+          title: "Jet2 · 07:30 LON → 14:50 Antalya AYT (4h 20m)",
+          desc: "£484 base + ~£80 for 2×22 kg checked bags + 10 kg cabin included.",
+          btn: "Google Fri 18 LON→AYT",
+          url: "https://www.google.com/travel/flights?hl=en-GB&curr=GBP&q=Flights%20from%20London%20to%20Antalya%20on%202026-12-18%20one%20way%20nonstop"
         },
-        "leg2": {
-          "title": "Leg 2: Pobeda DP-974 IST → KZN (Mon Dec 21 — 6 seats left!)",
-          "schedule": "Mon 21 15:55 IST → 20:25 KZN (4h 30m)",
-          "price": "~£115 Aviasales / £145 Tutu (20 kg) + ~£35–£50 2nd 20 kg = ~£150–£195",
-          "bag": "Check Aviasales for the £115 20 kg Kupibilet fare!"
-        },
-        "note": "Row #1 from your Russian table — Trip.com + Aviasales cuts ~£70 off the Pegasus direct + Tutu cost!",
-        "links": [
-          {
-            "label": "Book Trip.com Sun 20 (£352+)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Aviasales Mon 21",
-            "url": "https://www.aviasales.ru/search/IST2112KZN1",
-            "primary": true
-          },
-          {
-            "label": "Tutu.ru Backup (Mon 21)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0",
-            "primary": false
-          }
-        ],
-        "layoverMin": 660
+        transfer: "ONLY 3h 55m inside Antalya Airport (AYT) — zero bus, same-day arrival!",
+        leg2: {
+          title: "Southwind 2S-23 · 18:45 AYT → 23:05 KZN (4h 20m)",
+          desc: "11,666 ₽ (£108) charter w/ 10 kg bag only — confirm extra 30 kg fee (~£150 est.) before booking!",
+          btn: "Tutu £108 (10 kg)",
+          url: "https://avia.tutu.ru/f/Antalya/Kazan/?class=Y&travelers=1&route[0]=124-18122026-33"
+        }
       },
       {
-        "id": 10,
-        "rank": 10,
-        "depDate": "Dec 19",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "YOUR TABLE #6 (TRIP.COM £409) • 20h 40m • UK CARDS",
-        "badgeType": "warning",
-        "routeTitle": "AJet VF 5188 (Sat 17:45) + Turkish TK-429 (SAW → IST • UK Cards)",
-        "dates": "Sat Dec 19 17:45 → Sun Dec 20 13:55 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": true,
-        "flightMin": 1030,
-        "flightLabel": "17h 10m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1240,
-        "doorLabel": "20h 40m",
-        "layoverLabel": "8h 25m overnight SAW→IST transfer (00:40→09:05)",
-        "totalMin": 780,
-        "totalMax": 840,
-        "totalDisplay": "~£780–£840",
-        "bagSummary": "40 kg (£671 w/ 20+23 kg) • UK cards BOTH legs!",
-        "leg1": {
-          "title": "Leg 1: AJet VF 5188 STN → SAW (Sat Dec 19)",
-          "schedule": "Sat 19 17:45 STN → Sun 20 00:40 SAW (3h 55m)",
-          "price": "£409 (20 kg Trip.com) / £417 OTT + £30–£48 +20 kg + ~£25 bus",
-          "bag": "Skip 15:40 AJet VF 1990 (spiked to £544 OTT)"
+        id: "thu17-peg17-n4",
+        rank: 10,
+        dateISO: "2026-12-17",
+        dateTxt: "Thu 17 Dec",
+        from: "STN", to: "KZN",
+        dep: "17:25", arr: "21:45", nextDay: "+1",
+        airlines: "Pegasus + Nordwind",
+        tag: "Lowest price (17h layover)", tagType: "green",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1520, layoverMin: 1025, layoverTxt: "17h 05m · SAW→IST",
+        price40: 488, price20: 437,
+        leg1: {
+          title: "Pegasus · 17:25 STN → 00:10 SAW (3h 45m)",
+          desc: "Trip.com £292 (25 kg) / £319 (30 kg) + ~£15 extra 10 kg.",
+          btn: "Trip.com £292–£319",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-17&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Turkish Airlines TK-429 IST → KZN (Sun Dec 20)",
-          "schedule": "Sun 20 09:05 IST → 13:55 KZN (4h 50m)",
-          "price": "£237 w/ 23 kg OTT (£219 Tutu) + ~£80–£120 +17 kg",
-          "bag": "UK cards work on both legs"
-        },
-        "note": "Row #6 from your Russian table — solid Sat Dec 19 UK-card option (under 21h door-to-door).",
-        "links": [
-          {
-            "label": "Book Trip.com AJet (£409)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Turkish Sun 20 (OTT £237)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/2012ISTKZN?sc=E&p=1_0_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 505
+        transfer: "17h 05m overnight in Istanbul (SAW → IST ~£25).",
+        leg2: {
+          title: "Nordwind N4-1016 · 17:15 IST → 21:45 KZN (4h 30m)",
+          desc: "9,993 ₽ (£93) w/ 20 kg on Tutu + ~£35 2nd bag.",
+          btn: "Tutu £93",
+          url: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 11,
-        "rank": 11,
-        "depDate": "Dec 18",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "FRI 18 UK CARDS • TRIP.COM £348 + TURKISH",
-        "badgeType": "warning",
-        "routeTitle": "Pegasus 15:40 STN (Trip.com £348) + Turkish Sat 09:05 IST → KZN",
-        "dates": "Fri Dec 18 15:40 → Sat Dec 19 13:55 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": true,
-        "flightMin": 1155,
-        "flightLabel": "19h 15m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1365,
-        "doorLabel": "22h 45m",
-        "layoverLabel": "10h 40m overnight SAW→IST transfer (22:25→09:05)",
-        "totalMin": 755,
-        "totalMax": 820,
-        "totalDisplay": "~£755–£820",
-        "bagSummary": "40 kg (OTT 1-checkout bundle £752 w/ 23 kg) • UK cards BOTH legs!",
-        "leg1": {
-          "title": "Leg 1: Pegasus STN → SAW via Trip.com (Fri Dec 18)",
-          "schedule": "Fri 18 15:40 STN → 22:25 SAW (3h 45m)",
-          "price": "£348 checked-bag list (~£395 30 kg) + ~£18 (+10 kg) + £25 bus",
-          "bag": "Or book both legs in 1 checkout on OneTwoTrip (£752 w/ 23 kg)"
+        id: "sun20-ajet-n4",
+        rank: 11,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "KZN",
+        dep: "17:45", arr: "21:45", nextDay: "+1",
+        airlines: "AJet + Nordwind",
+        tag: "Cheapest Sun 20", tagType: "green",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1500, layoverMin: 995, layoverTxt: "16h 35m · SAW→IST",
+        price40: 540, price20: 465,
+        leg1: {
+          title: "AJet · 17:45 STN → 00:40 SAW (3h 55m)",
+          desc: "£267 Google base + ~£75 (40 kg).",
+          btn: "Google £267",
+          url: "https://www.google.com/travel/flights/search?tfs=CBwQAhorEgoyMDI2LTEyLTIwKABqDAgCEggvbS8wNGpwbHINCAMSCS9tLzA5OTQ5bUABSAFwAYIBCwj___________8BmAEC&hl=en-GB&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Turkish Airlines TK-429 IST → KZN (Sat Dec 19)",
-          "schedule": "Sat 19 09:05 IST → 13:55 KZN (4h 50m)",
-          "price": "£237 w/ 23 kg OTT (£219 Tutu) + ~£80–£120 +17 kg",
-          "bag": "UK Visa/Mastercard accepted"
-        },
-        "note": "Best Fri Dec 18 UK-card-only option to Kazan — £600+ cheaper than Emirates on Fri Dec 18!",
-        "links": [
-          {
-            "label": "Book Trip.com Fri 18 (£348+)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-18&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book 1-Checkout OTT (£752)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/1812LONKZN?sc=E&p=1_0_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 640
+        transfer: "16h 35m in Istanbul (SAW → IST ~£25).",
+        leg2: {
+          title: "Nordwind N4-1016 · 17:15 IST → 21:45 KZN (4h 30m)",
+          desc: "13,914 ₽ (£129) w/ 20 kg on Tutu + ~£35 2nd bag.",
+          btn: "Tutu £129",
+          url: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 12,
-        "rank": 12,
-        "depDate": "Dec 19",
-        "dest": "IJK",
-        "destName": "Izhevsk (IJK)",
-        "country": "Morocco/LED",
-        "badge": "IZHEVSK VIA ST PETERSBURG (NO MOSCOW!) • 21h 55m",
-        "badgeType": "success",
-        "routeTitle": "Royal Air Maroc (18:00 → LED, 9h 55m) + Nordwind 13:45 LED → IJK",
-        "dates": "Sat Dec 19 18:00 → Sun Dec 20 17:10 IJK",
-        "stops": 2,
-        "sameAirport": true,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1150,
-        "flightLabel": "19h 10m",
-        "driveMin": 165,
-        "driveLabel": "2h 45m",
-        "doorMin": 1315,
-        "doorLabel": "21h 55m",
-        "layoverLabel": "50m CMN + 6h 50m same airport St Petersburg (LED)",
-        "totalMin": 934,
-        "totalMax": 955,
-        "totalDisplay": "~£934–£955",
-        "bagSummary": "40–46 kg • Under 22h door-to-door via St Petersburg (zero Moscow!)",
-        "leg1": {
-          "title": "Leg 1: Royal Air Maroc LON → CMN → St Petersburg LED (Sat Dec 19)",
-          "schedule": "Sat 19 18:00 LON → CMN (50m) → Sun 20 06:55 LED (9h 55m)",
-          "price": "£786 Google Flights (46 kg = 2×23 kg included!)",
-          "bag": "Same airport LED transfer"
+        id: "sun20-peg19-n4",
+        rank: 12,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "KZN",
+        dep: "19:55", arr: "21:45", nextDay: "+1",
+        airlines: "Pegasus + Nordwind",
+        tag: "", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: false,
+        flightMin: 1370, layoverMin: 875, layoverTxt: "14h 35m · SAW→IST",
+        price40: 566, price20: 515,
+        leg1: {
+          title: "Pegasus PC 7294 · 19:55 STN → 02:40 SAW (3h 45m)",
+          desc: "Trip.com £335 (25 kg) / £361 (30 kg) + ~£15 extra 10 kg.",
+          btn: "Trip.com £335–£361",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Nordwind LED → Izhevsk IJK (Same Airport LED)",
-          "schedule": "Sun 20 13:45 LED → 17:10 IJK (2h 25m • UTC+4)",
-          "price": "~£148–£169 (12,240 ₽ / £113 w/ 20 kg + 2nd 20 kg)",
-          "bag": "Note: Chelny (#5) on this exact RAM flight is 3h 10m faster door-to-door!"
-        },
-        "note": "Backup if Chelny Pobeda (#5) fills up — lands Izhevsk (2h 45m from Almetyevsk) in under 22h total!",
-        "links": [
-          {
-            "label": "Book RAM Sat 19→LED (Google £786)",
-            "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTE5agwIAhIIL20vMDRqcGxyDAgDEggvbS8wNnByNkABSAFwAYIBCwj___________8BmAEC&hl=en&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book LED→IJK Sun 20 (Tutu)",
-            "url": "https://avia.tutu.ru/f/Sankt-peterburg/Ijevsk/?class=Y&travelers=1&route[0]=75-20122026-30&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 460
+        transfer: "14h 35m in Istanbul (SAW → IST ~£25).",
+        leg2: {
+          title: "Nordwind N4-1016 · 17:15 IST → 21:45 KZN (4h 30m)",
+          desc: "13,914 ₽ (£129) w/ 20 kg on Tutu + ~£35 2nd bag.",
+          btn: "Tutu £129",
+          url: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 13,
-        "rank": 13,
-        "depDate": "Dec 19",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "UAE",
-        "badge": "FASTEST 1-TICKET UK CARD! • 20h 45m DOOR-TO-DOOR",
-        "badgeType": "warning",
-        "routeTitle": "Emirates + FlyDubai Single Ticket (23:55 LGW → DXB → KZN)",
-        "dates": "Sat Dec 19 23:55 → 20:10+1 KZN",
-        "stops": 1,
-        "sameAirport": true,
-        "singleTicket": true,
-        "ukCardsBoth": true,
-        "flightMin": 1035,
-        "flightLabel": "17h 15m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1245,
-        "doorLabel": "20h 45m",
-        "layoverLabel": "4h 20m Dubai (DXB airside) — bags checked straight through!",
-        "totalMin": 1315,
-        "totalMax": 1410,
-        "totalDisplay": "~£1,315–£1,410",
-        "bagSummary": "30 kg incl. + pre-buy +10 kg online = 40 kg • 1 Protected Ticket!",
-        "leg1": {
-          "title": "Single Ticket: Emirates + FlyDubai via OneTwoTrip",
-          "schedule": "Sat 19 (£1,165) 23:55 LGW → 20:10+1 KZN (17h 15m)",
-          "price": "£1,165–£1,190 (30 kg) + ~£150–£220 online +10 kg",
-          "bag": "Also Thu 17 £1,144 (25 kg) & Sun 20 £1,241 (30 kg)"
+        id: "fri18-peg-tk",
+        rank: 13,
+        dateISO: "2026-12-18",
+        dateTxt: "Fri 18 Dec",
+        from: "STN", to: "KZN",
+        dep: "15:40", arr: "13:55", nextDay: "+1",
+        airlines: "Pegasus + Turkish",
+        tag: "UK cards both legs", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: true, sameAirport: false,
+        flightMin: 1155, layoverMin: 640, layoverTxt: "10h 40m · SAW→IST",
+        price40: 785, price20: 660,
+        leg1: {
+          title: "Pegasus · 15:40 STN → 22:25 SAW (3h 45m)",
+          desc: "Trip.com £348 (~£395 30 kg) or OneTwoTrip 1-checkout £752 w/ 23 kg.",
+          btn: "Trip.com Fri 18",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-18&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Included — Zero Re-Check, Zero Visa, Zero Moscow",
-          "schedule": "UK Visa/Mastercard accepted; bags go straight London → Kazan",
-          "price": "£0",
-          "bag": "Most effortless 1-ticket option into Kazan (20h 45m door-to-door!)"
-        },
-        "note": "If you want zero stress, 1 ticket, UK card, and bags checked straight through, this is the gold standard.",
-        "links": [
-          {
-            "label": "Book Sat 19 (OTT £1,165)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/1912LONKZN?sc=E&p=1_0_0",
-            "primary": true
-          },
-          {
-            "label": "Book Sun 20 (OTT £1,241)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/2012LONKZN?sc=E&p=1_0_0",
-            "primary": false
-          }
-        ],
-        "layoverMin": 260
+        transfer: "10h 40m overnight SAW → IST (~£25).",
+        leg2: {
+          title: "Turkish TK-429 · 09:05 IST → 13:55 KZN (4h 50m)",
+          desc: "£237 OneTwoTrip (UK card, 23 kg) + ~£90 extra 17 kg.",
+          btn: "OneTwoTrip Fri 18",
+          url: "https://www.onetwotrip.com/en-gb/f/search/1812LONKZN?sc=E&p=1_0_0"
+        }
       },
       {
-        "id": 14,
-        "rank": 14,
-        "depDate": "Dec 19",
-        "dest": "KUF",
-        "destName": "Samara (KUF)",
-        "country": "UAE",
-        "badge": "★ CHEAPEST 1-TICKET UK CARD! (DUBAI • ZERO RE-CHECK)",
-        "badgeType": "warning",
-        "routeTitle": "Emirates + FlyDubai Single Ticket (Sat 23:55 LGW → DXB → KUF)",
-        "dates": "Sat Dec 19 23:55 → Sun Dec 20 23:40 KUF",
-        "stops": 1,
-        "sameAirport": true,
-        "singleTicket": true,
-        "ukCardsBoth": true,
-        "flightMin": 1185,
-        "flightLabel": "19h 45m",
-        "driveMin": 225,
-        "driveLabel": "3h 45m",
-        "doorMin": 1410,
-        "doorLabel": "23h 30m",
-        "layoverLabel": "7h 00m Dubai (DXB) — bags checked straight through!",
-        "totalMin": 1220,
-        "totalMax": 1290,
-        "totalDisplay": "~£1,220–£1,290",
-        "bagSummary": "30 kg incl. + pre-buy +10 kg online = 40 kg • 1 Protected Ticket!",
-        "leg1": {
-          "title": "Single Ticket: Emirates + FlyDubai LGW → DXB → KUF",
-          "schedule": "Sat 19 23:55 LGW → DXB (7h 00m) → Sun 20 23:40 KUF (UTC+4)",
-          "price": "£1,070 Google Flights (+ ~£150–£220 online +10 kg block)",
-          "bag": "Also Thu 17 20:25 LGW £1,088 OTT (25 kg, 23h 15m fly / 27h 00m d2d)"
+        id: "sat19-ajet-tk",
+        rank: 14,
+        dateISO: "2026-12-19",
+        dateTxt: "Sat 19 Dec",
+        from: "STN", to: "KZN",
+        dep: "17:45", arr: "13:55", nextDay: "+1",
+        airlines: "AJet + Turkish",
+        tag: "UK cards both legs", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: true, sameAirport: false,
+        flightMin: 1030, layoverMin: 505, layoverTxt: "8h 25m · SAW→IST",
+        price40: 805, price20: 671,
+        leg1: {
+          title: "AJet VF 5188 · 17:45 STN → 00:40 SAW (3h 55m)",
+          desc: "Trip.com £409 (20 kg) + ~£40 extra 20 kg.",
+          btn: "Trip.com £409",
+          url: "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP"
         },
-        "leg2": {
-          "title": "Included — Full Single-Ticket Protection",
-          "schedule": "UK Visa/Mastercard accepted; zero bag re-check in Dubai",
-          "price": "£0",
-          "bag": "Avoid Mon Dec 21 Samara (31–35h DXB layover!)"
-        },
-        "note": "Cheapest single-ticket, UK-card-only, bags-checked-through option anywhere around Almetyevsk!",
-        "links": [
-          {
-            "label": "Check Sat 19 (Google £1,070)",
-            "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTE5agwIAxIIL20vMDRqcGxyDAgDEggvbS8wamxzcUABSAFwAYIBCwj___________8BmAEC&hl=en-GB&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Thu 17 (OTT £1,088)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/1712LONKUF?sc=E&p=1_0_0",
-            "primary": false
-          }
-        ],
-        "layoverMin": 420
+        transfer: "8h 25m overnight SAW → IST (~£25).",
+        leg2: {
+          title: "Turkish TK-429 · 09:05 IST → 13:55 KZN (4h 50m)",
+          desc: "£237 OneTwoTrip (UK card, 23 kg) + ~£90 extra 17 kg.",
+          btn: "OneTwoTrip £237",
+          url: "https://www.onetwotrip.com/en-gb/f/search/2012ISTKZN?sc=E&p=1_0_0"
+        }
       },
       {
-        "id": 15,
-        "rank": 15,
-        "depDate": "Dec 18",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "⚡ FRI 18 SAME-DAY! 3h 50m SAME AIRPORT IST • 15h 45m TOTAL",
-        "badgeType": "success",
-        "routeTitle": "Turkish (Fri 06:30 LGW → 13:25 IST) + Nordwind 17:15 IST → KZN",
-        "dates": "Fri Dec 18 06:30 → Fri Dec 18 21:45 KZN (Same Day!)",
-        "stops": 1,
-        "sameAirport": true,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 735,
-        "flightLabel": "12h 15m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 945,
-        "doorLabel": "15h 45m",
-        "layoverLabel": "ONLY 3h 50m inside Istanbul New Airport (IST) — same-day arrival!",
-        "totalMin": 1065,
-        "totalMax": 1180,
-        "totalDisplay": "~£1,065–£1,180",
-        "bagSummary": "40 kg • Leaves Fri morning, lands Kazan Fri night!",
-        "leg1": {
-          "title": "Leg 1: Turkish Airlines 06:30 LGW → 13:25 IST (Fri Dec 18)",
-          "schedule": "Fri 18 06:30 LGW → 13:25 IST (3h 55m)",
-          "price": "£942 Google Flights + any excess above allowance",
-          "bag": "Lands directly at IST — zero airport change"
+        id: "sat19-ram-led-nbc",
+        rank: 15,
+        dateISO: "2026-12-19",
+        dateTxt: "Sat 19 Dec",
+        from: "LON", to: "NBC",
+        dep: "18:00", arr: "14:25", nextDay: "+1",
+        airlines: "Royal Air Maroc + Pobeda",
+        tag: "Lands Chelny (1h 20m!)", tagType: "green",
+        stops: 2, via: "CMN · LED", viaMoscow: false, ukCards: false, sameAirport: true,
+        flightMin: 1045, layoverMin: 355, layoverTxt: "50m CMN + 5h 05m LED",
+        price40: 945, price20: 880,
+        leg1: {
+          title: "Royal Air Maroc · 18:00 LON → CMN → 06:55 LED (9h 55m)",
+          desc: "£786 Google Flights — 46 kg (2×23 kg) included! Zero Moscow.",
+          btn: "Google £786",
+          url: "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTE5agwIAhIIL20vMDRqcGxyDAgDEggvbS8wNnByNkABSAFwAYIBCwj___________8BmAEC&hl=en&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Nordwind N4-1016 IST → KZN (Fri Dec 18 — ONLY £93!)",
-          "schedule": "Fri 18 17:15 IST → 21:45 KZN (4h 30m)",
-          "price": "~£121–£138 (Оптимум 20 kg 9,993 ₽ / £93 + £28–£45 2nd 20 kg)",
-          "bag": "2×20 kg (40 kg) checked + 10 kg cabin"
-        },
-        "note": "Same-day Friday option with only 3h 50m inside IST (Sun Dec 20 22:40 TK #1 is £240 cheaper for the exact same 12h 15m duration!).",
-        "links": [
-          {
-            "label": "Book TK Fri 18 (Google £942)",
-            "url": "https://www.google.com/travel/flights?hl=en-GB&curr=GBP&q=Flights%20from%20London%20to%20IST%20on%202026-12-18%20one%20way%20nonstop",
-            "primary": true
-          },
-          {
-            "label": "Book Nordwind Fri 18 (Tutu £93)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 230
+        transfer: "Same airport St Petersburg (LED), 5h 05m wait — lands 1h 20m from Almetyevsk!",
+        leg2: {
+          title: "Pobeda · 12:00 LED → 14:25 Chelny NBC (2h 25m)",
+          desc: "8,312 ₽ (£77 w/ 10 kg) → ~£155 w/ 40 kg on Tutu/Pobeda.",
+          btn: "Tutu LED→NBC",
+          url: "https://avia.tutu.ru/f/Sankt-peterburg/Nijnekamsk/?class=Y&travelers=1&route[0]=75-20122026-537&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 16,
-        "rank": 16,
-        "depDate": "Dec 20",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "⚡ 3h 35m SAME AIRPORT IST • 15h 45m d2d (REAL TK FARE)",
-        "badgeType": "warning",
-        "routeTitle": "Turkish (22:40 LHR → 05:30 IST, £1,001!) + Turkish TK-429 09:05 IST → KZN",
-        "dates": "Sun Dec 20 22:40 → Mon Dec 21 13:55 KZN",
-        "stops": 1,
-        "sameAirport": true,
-        "singleTicket": false,
-        "ukCardsBoth": true,
-        "flightMin": 735,
-        "flightLabel": "12h 15m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 945,
-        "doorLabel": "15h 45m",
-        "layoverLabel": "ONLY 3h 35m inside Istanbul New Airport (IST) — ZERO bus, ZERO Moscow!",
-        "totalMin": 1340,
-        "totalMax": 1480,
-        "totalDisplay": "~£1,340–£1,480",
-        "bagSummary": "40 kg (Google £471 was stale — jumps to £980 Ecofly / £1,001 Extrafly!)",
-        "leg1": {
-          "title": "Leg 1: Turkish Airlines 22:40 LHR → 05:30 (+1) IST (Sun Dec 20)",
-          "schedule": "Sun 20 22:40 LHR → Mon 21 05:30 IST (3h 50m)",
-          "price": "£980 Ecofly (0 bag) / £1,001 Extrafly (1st checked bag free) + excess to 40 kg",
-          "bag": "Lands directly at IST (same terminal as TK-429 — zero SAW→IST bus!)"
+        id: "sun20-ram-led-nbc",
+        rank: 16,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "NBC",
+        dep: "07:20", arr: "19:30", nextDay: "+1",
+        airlines: "Royal Air Maroc + Nordwind",
+        tag: "Cheapest to Chelny", tagType: "green",
+        stops: 2, via: "CMN · LED", viaMoscow: false, ukCards: false, sameAirport: true,
+        flightMin: 1990, layoverMin: 770, layoverTxt: "11h 30m CMN + 10h LED",
+        price40: 660, price20: 616,
+        leg1: {
+          title: "Royal Air Maroc · 07:20 STN → CMN → 06:55 LED (20h 35m)",
+          desc: "£539 Google Flights — 46 kg (2×23 kg) included! Zero Moscow.",
+          btn: "Google £539",
+          url: "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTIwagwIAhIIL20vMDRqcGxyDAgDEggvbS8wNnByNkABSAFwAYIBCwj___________8BmAEC&hl=en&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Turkish Airlines TK-429 IST → KZN (Mon Dec 21)",
-          "schedule": "Mon 21 09:05 IST → 13:55 KZN (4h 50m)",
-          "price": "£233 w/ 23 kg OTT (£215 Tutu) + ~£80–£120 +17 kg",
-          "bag": "UK Visa/Mastercard work on BOTH legs!"
-        },
-        "note": "Verified live: Google Cheapest £471 is a stale phantom fare that jumps to £980–£1,001 when clicked! Same price as Emirates 1-ticket (#7), though 5h faster door-to-door (15h 45m).",
-        "links": [
-          {
-            "label": "Turkish Direct (£980–£1,001)",
-            "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpHEgoyMDI2LTEyLTIwIiAKA0xIUhIKMjAyNi0xMi0yMBoDSVNUKgJUSzIEMTk4NCgAagwIAhIIL20vMDRqcGxyBwgBEgNJU1RAAUgBcAGCAQsI____________AZgBAg&tfu=CmxDalJJUlMxTFlYaHdPWE0wV1VWQlJFeHJibWRDUnkwdExTMHRMUzB0TFhkbVoyUXhNa0ZCUVVGQlIzTm1SMGxyUldOV05FVkJFZ1pVU3pFNU9EUWFDd2kyN3dJUUFob0RSMEpRT0J4d29kc0QSBggAIAIoASIA&hl=en-GB&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book TK-429 Mon 21 (OTT £233)",
-            "url": "https://www.onetwotrip.com/en-gb/f/search/2112ISTKZN?sc=E&p=1_0_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 215
+        transfer: "Same airport St Petersburg (LED) — long layovers, but lands 1h 20m from Almetyevsk.",
+        leg2: {
+          title: "Nordwind · 17:00 LED → 19:30 Chelny NBC (2h 30m)",
+          desc: "8,366 ₽ (£77 w/ 20 kg) + ~£40 2nd bag.",
+          btn: "Tutu £77",
+          url: "https://avia.tutu.ru/f/Sankt-peterburg/Nijnekamsk/?class=Y&travelers=1&route[0]=75-21122026-537&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 17,
-        "rank": 17,
-        "depDate": "Dec 18",
-        "dest": "UFA",
-        "destName": "Ufa (UFA)",
-        "country": "Turkey",
-        "badge": "FRI 18 1-STOP TO UFA • TRIP.COM £348 + POBEDA",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 15:40 STN (Trip.com) + Pobeda Sat 10:15 IST → UFA",
-        "dates": "Fri Dec 18 15:40 → Sat Dec 19 16:30 UFA",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1190,
-        "flightLabel": "19h 50m",
-        "driveMin": 225,
-        "driveLabel": "3h 45m",
-        "doorMin": 1415,
-        "doorLabel": "23h 35m",
-        "layoverLabel": "11h 50m overnight SAW→IST transfer (22:25→10:15)",
-        "totalMin": 685,
-        "totalMax": 720,
-        "totalDisplay": "~£685–£720",
-        "bagSummary": "40 kg checked • Only 1 stop directly into Ufa on Fri/Sat!",
-        "leg1": {
-          "title": "Leg 1: Pegasus STN → SAW via Trip.com (Fri Dec 18)",
-          "schedule": "Fri 18 15:40 STN → 22:25 SAW (3h 45m)",
-          "price": "£348 checked-bag list (~£395 30 kg) + ~£18 (+10 kg) + £25 bus",
-          "bag": "Trip.com saves £57 vs Pegasus direct (€506 = £405 for 25 kg)!"
+        id: "sat19-ram-led-ijk",
+        rank: 17,
+        dateISO: "2026-12-19",
+        dateTxt: "Sat 19 Dec",
+        from: "LON", to: "IJK",
+        dep: "18:00", arr: "17:10", nextDay: "+1",
+        airlines: "Royal Air Maroc + Nordwind",
+        tag: "Izhevsk (2h 45m drive)", tagType: "blue",
+        stops: 2, via: "CMN · LED", viaMoscow: false, ukCards: false, sameAirport: true,
+        flightMin: 1150, layoverMin: 460, layoverTxt: "50m CMN + 6h 50m LED",
+        price40: 945, price20: 899,
+        leg1: {
+          title: "Royal Air Maroc · 18:00 LON → CMN → 06:55 LED (9h 55m)",
+          desc: "£786 Google Flights — 46 kg included! Zero Moscow.",
+          btn: "Google £786",
+          url: "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTE5agwIAhIIL20vMDRqcGxyDAgDEggvbS8wNnByNkABSAFwAYIBCwj___________8BmAEC&hl=en&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Pobeda DP-978 Nonstop IST → UFA (Sat Dec 19)",
-          "schedule": "Sat 19 10:15 IST → 16:30 UFA (4h 15m • UTC+5)",
-          "price": "~£250–£275 (Maximum 20 kg 22,049 ₽ / £204 + 2nd 20 kg)",
-          "bag": "Compare Mon 21 (#6, £607–£626 & 2h 20m faster!)"
-        },
-        "note": "Best Fri Dec 18 1-stop route directly into Ufa (zero Moscow).",
-        "links": [
-          {
-            "label": "Book Trip.com Fri 18 (£348+)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-18&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Pobeda Sat 19 (Tutu)",
-            "url": "https://avia.tutu.ru/f/Stambul/Ufa/?class=Y&travelers=1&route[0]=419-19122026-93&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 710
+        transfer: "Same airport St Petersburg (LED), 6h 50m wait.",
+        leg2: {
+          title: "Nordwind · 13:45 LED → 17:10 Izhevsk IJK (2h 25m)",
+          desc: "12,240 ₽ (£113 w/ 20 kg) + ~£40 2nd bag.",
+          btn: "Tutu LED→IJK",
+          url: "https://avia.tutu.ru/f/Sankt-peterburg/Ijevsk/?class=Y&travelers=1&route[0]=75-20122026-30&ff-b-transfers_count=transfers_0"
+        }
       },
       {
-        "id": 18,
-        "rank": 18,
-        "depDate": "Dec 20",
-        "dest": "NBC",
-        "destName": "Chelny / NBC",
-        "country": "Morocco/LED",
-        "badge": "★ CHEAPEST TO CHELNY (NO MOSCOW!) • 46 KG RAM",
-        "badgeType": "success",
-        "routeTitle": "Royal Air Maroc (07:20 STN → LED, £539!) + Nordwind 17:00 LED → NBC",
-        "dates": "Sun Dec 20 07:20 → Mon Dec 21 19:30 NBC",
-        "stops": 2,
-        "sameAirport": true,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1990,
-        "flightLabel": "33h 10m",
-        "driveMin": 80,
-        "driveLabel": "1h 20m",
-        "doorMin": 2070,
-        "doorLabel": "34h 30m",
-        "layoverLabel": "11h 30m CMN + 10h 05m same airport St Petersburg (LED)",
-        "totalMin": 651,
-        "totalMax": 675,
-        "totalDisplay": "~£651–£675",
-        "bagSummary": "40–46 kg • Lands in Chelny (1h 20m drive!), ZERO Moscow!",
-        "leg1": {
-          "title": "Leg 1: Royal Air Maroc STN → CMN → St Petersburg LED (Sun Dec 20)",
-          "schedule": "Sun 20 07:20 STN → CMN (11h 30m) → Mon 21 06:55 LED (20h 35m)",
-          "price": "£539 Google Flights (Business + Economy mixed, 46 kg = 2×23 kg included!)",
-          "bag": "Or 16:10 LGW → LED (£757, 11h 45m — cuts 9 hours! See #19)"
+        id: "sat19-ek-kuf",
+        rank: 18,
+        dateISO: "2026-12-19",
+        dateTxt: "Sat 19 Dec",
+        from: "LGW", to: "KUF",
+        dep: "23:55", arr: "23:40", nextDay: "+1",
+        airlines: "Emirates + FlyDubai",
+        tag: "1 Ticket · Bags checked through", tagType: "blue",
+        stops: 1, via: "DXB", viaMoscow: false, ukCards: true, sameAirport: true,
+        flightMin: 1185, layoverMin: 420, layoverTxt: "7h 00m · Dubai DXB",
+        price40: 1255, price20: 1070,
+        leg1: {
+          title: "Single Ticket · 23:55 LGW → DXB → 23:40 KUF (19h 45m)",
+          desc: "£1,070 (30 kg incl.) + ~£185 online +10 kg. UK card, zero bag re-check.",
+          btn: "Google £1,070",
+          url: "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTE5agwIAxIIL20vMDRqcGxyDAgDEggvbS8wamxzcUABSAFwAYIBCwj___________8BmAEC&hl=en-GB&curr=GBP"
         },
-        "leg2": {
-          "title": "Leg 2: Nordwind LED → Begishevo / Chelny NBC (Same Airport LED)",
-          "schedule": "Mon 21 17:00 LED → 19:30 NBC (2h 30m)",
-          "price": "~£112–£136 (8,366 ₽ / £77 w/ 20 kg + £35–£59 2nd 20 kg)",
-          "bag": "Lands 1h 20m from Almetyevsk without touching Moscow!"
-        },
-        "note": "Cheapest Moscow-free way to land right in Naberezhnye Chelny! Long layovers, so pick #5 or #19 if you prefer speed.",
-        "links": [
-          {
-            "label": "Book RAM Sun 20→LED (Google £539)",
-            "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTIwagwIAhIIL20vMDRqcGxyDAgDEggvbS8wNnByNkABSAFwAYIBCwj___________8BmAEC&hl=en&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book LED→NBC Mon 21 (Tutu £77)",
-            "url": "https://avia.tutu.ru/f/Sankt-peterburg/Nijnekamsk/?class=Y&travelers=1&route[0]=75-21122026-537&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 770
+        transfer: "7h 00m airside in Dubai (DXB) — bags transferred automatically.",
+        leg2: {
+          title: "Included on same ticket (Thu 17 also £1,088 on OneTwoTrip)",
+          desc: "Zero visa, zero re-check, full single-ticket protection.",
+          btn: "Thu 17 OTT £1,088",
+          url: "https://www.onetwotrip.com/en-gb/f/search/1712LONKUF?sc=E&p=1_0_0"
+        }
       },
       {
-        "id": 19,
-        "rank": 19,
-        "depDate": "Dec 20",
-        "dest": "NBC",
-        "destName": "Chelny / NBC",
-        "country": "Morocco/LED",
-        "badge": "SUN 20 FASTER CHELNY (NO MOSCOW!) • 46 KG RAM",
-        "badgeType": "success",
-        "routeTitle": "Royal Air Maroc (16:10 LGW → LED) + Nordwind 17:00 LED → NBC",
-        "dates": "Sun Dec 20 16:10 → Mon Dec 21 19:30 NBC",
-        "stops": 2,
-        "sameAirport": true,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1460,
-        "flightLabel": "24h 20m",
-        "driveMin": 80,
-        "driveLabel": "1h 20m",
-        "doorMin": 1540,
-        "doorLabel": "25h 40m",
-        "layoverLabel": "2h 45m CMN + 10h 05m daytime same airport LED",
-        "totalMin": 869,
-        "totalMax": 895,
-        "totalDisplay": "~£869–£895",
-        "bagSummary": "40–46 kg • Cuts 9 hours vs #12, lands right in Chelny (1h 20m drive)!",
-        "leg1": {
-          "title": "Leg 1: Royal Air Maroc LGW → CMN → St Petersburg LED (Sun Dec 20)",
-          "schedule": "Sun 20 16:10 LGW → CMN (2h 45m) → Mon 21 06:55 LED (11h 45m!)",
-          "price": "£757 Google Flights (2×23 kg = 46 kg included!)",
-          "bag": "Short 2h 45m Casablanca stop, zero Moscow layover"
+        id: "sat19-ek-kzn",
+        rank: 19,
+        dateISO: "2026-12-19",
+        dateTxt: "Sat 19 Dec",
+        from: "LGW", to: "KZN",
+        dep: "23:55", arr: "20:10", nextDay: "+1",
+        airlines: "Emirates + FlyDubai",
+        tag: "1 Ticket · 4h 20m DXB", tagType: "blue",
+        stops: 1, via: "DXB", viaMoscow: false, ukCards: true, sameAirport: true,
+        flightMin: 1035, layoverMin: 260, layoverTxt: "4h 20m · Dubai DXB",
+        price40: 1350, price20: 1165,
+        leg1: {
+          title: "Single Ticket · 23:55 LGW → DXB → 20:10 KZN (17h 15m)",
+          desc: "£1,165 (30 kg incl.) + ~£185 online +10 kg. UK card only.",
+          btn: "OneTwoTrip £1,165",
+          url: "https://www.onetwotrip.com/en-gb/f/search/1912LONKZN?sc=E&p=1_0_0"
         },
-        "leg2": {
-          "title": "Leg 2: Nordwind LED → Begishevo / Chelny NBC (Same Airport LED)",
-          "schedule": "Mon 21 17:00 LED → 19:30 NBC (2h 30m)",
-          "price": "~£112–£136 (8,366 ₽ / £77 w/ 20 kg + 2nd 20 kg)",
-          "bag": "Daytime St Petersburg gap — lands Chelny 19:30"
-        },
-        "note": "Smooth Gatwick afternoon departure into Naberezhnye Chelny with 46 kg RAM allowance and zero Moscow!",
-        "links": [
-          {
-            "label": "Book RAM Sun 20→LED (Google £757)",
-            "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI2LTEyLTIwagwIAhIIL20vMDRqcGxyDAgDEggvbS8wNnByNkABSAFwAYIBCwj___________8BmAEC&hl=en&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book LED→NBC Mon 21 (Tutu £77)",
-            "url": "https://avia.tutu.ru/f/Sankt-peterburg/Nijnekamsk/?class=Y&travelers=1&route[0]=75-21122026-537&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 770
+        transfer: "4h 20m airside in Dubai (DXB) — bags go straight through to Kazan!",
+        leg2: {
+          title: "Included on same ticket (Sun 20 also £1,241)",
+          desc: "Easiest hassle-free 1-ticket option into Kazan.",
+          btn: "Sun 20 OTT £1,241",
+          url: "https://www.onetwotrip.com/en-gb/f/search/2012LONKZN?sc=E&p=1_0_0"
+        }
       },
       {
-        "id": 20,
-        "rank": 20,
-        "depDate": "Dec 19",
-        "dest": "KUF",
-        "destName": "Samara (KUF)",
-        "country": "Turkey",
-        "badge": "SAT 19 1-STOP TO SAMARA (TRIP.COM + RED WINGS)",
-        "badgeType": "warning",
-        "routeTitle": "Pegasus 23:20 STN (Trip.com £386) + Red Wings Sun 20:30 IST → KUF",
-        "dates": "Sat Dec 19 23:20 → Mon Dec 21 01:45 KUF",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1345,
-        "flightLabel": "22h 25m",
-        "driveMin": 225,
-        "driveLabel": "3h 45m",
-        "doorMin": 1570,
-        "doorLabel": "26h 10m",
-        "layoverLabel": "14h 25m daytime SAW→IST transfer (06:05→20:30)",
-        "totalMin": 805,
-        "totalMax": 840,
-        "totalDisplay": "~£805–£840",
-        "bagSummary": "40 kg • Only direct IST→Samara flight of the week (Sun Dec 20)!",
-        "leg1": {
-          "title": "Leg 1: Pegasus PC 1174 STN → SAW via Trip.com (Sat Dec 19)",
-          "schedule": "Sat 19 23:20 STN → Sun 20 06:05 SAW (3h 45m)",
-          "price": "£386 Comfort Flex (30 kg + 8 kg cabin) + ~£18 (+10 kg) + £25 bus",
-          "bag": "40 kg checked + 8 kg cabin"
+        id: "fri18-tk-n4",
+        rank: 20,
+        dateISO: "2026-12-18",
+        dateTxt: "Fri 18 Dec",
+        from: "LGW", to: "KZN",
+        dep: "06:30", arr: "21:45", nextDay: "",
+        airlines: "Turkish + Nordwind",
+        tag: "Same-day · 3h 50m IST", tagType: "blue",
+        stops: 1, via: "IST", viaMoscow: false, ukCards: false, sameAirport: true,
+        flightMin: 735, layoverMin: 230, layoverTxt: "3h 50m · Same airport IST",
+        price40: 1120, price20: 1035,
+        leg1: {
+          title: "Turkish Airlines · 06:30 LGW → 13:25 IST (3h 55m)",
+          desc: "£942 real live fare on Google Flights.",
+          btn: "Google £942",
+          url: "https://www.google.com/travel/flights?hl=en-GB&curr=GBP&q=Flights%20from%20London%20to%20IST%20on%202026-12-18%20one%20way%20nonstop"
         },
-        "leg2": {
-          "title": "Leg 2: Red Wings WZ-1366 Nonstop IST → Samara KUF (Sun Dec 20)",
-          "schedule": "Sun 20 20:30 IST → Mon 21 01:45 KUF (4h 15m • UTC+4)",
-          "price": "~£376–£410 (35,493 ₽ / £329 w/ 20 kg + 2nd 20 kg)",
-          "bag": "Note: Kazan Pobeda (#3) on the exact same Pegasus flight is £240 cheaper!"
+        transfer: "3h 50m inside IST — zero bus, arrives Kazan same night.",
+        leg2: {
+          title: "Nordwind N4-1016 · 17:15 IST → 21:45 KZN (4h 30m)",
+          desc: "9,993 ₽ (£93) w/ 20 kg on Tutu + ~£35 2nd bag.",
+          btn: "Tutu £93",
+          url: "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0"
+        }
+      },
+      /* Optional Moscow routes — HIDDEN by default when "No Moscow" is checked ON! */
+      {
+        id: "mow-sun20-uua",
+        rank: 21,
+        dateISO: "2026-12-20",
+        dateTxt: "Sun 20 Dec",
+        from: "STN", to: "UUA",
+        dep: "22:10", arr: "23:35", nextDay: "+1",
+        airlines: "Pegasus + UVT Aero",
+        tag: "via Moscow · Bugulma 50m", tagType: "amber",
+        stops: 2, via: "SAW · VKO", viaMoscow: true, ukCards: false, sameAirport: true,
+        flightMin: 1345, layoverMin: 765, layoverTxt: "7h 20m SAW + 5h 25m VKO",
+        price40: 482, price20: 416,
+        leg1: {
+          title: "Pegasus · 22:10 STN → SAW → 16:20 Moscow VKO (15h 10m)",
+          desc: "€421 Saver (£337 w/ 20 kg) + ~£35 extra 20 kg.",
+          btn: "Pegasus €421",
+          url: "https://web.flypgs.com/booking?language=en&adultCount=1&arrivalPort=VKO&departurePort=STN&currency=EUR&dateOption=1&departureDate=2026-12-20"
         },
-        "note": "Only pick Samara via Istanbul if someone is specifically picking you up from Samara.",
-        "links": [
-          {
-            "label": "Book Trip.com Sat 19 (£386)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-19&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Red Wings Sun 20 (Tutu)",
-            "url": "https://avia.tutu.ru/f/Stambul/Samara/?class=Y&travelers=1&route[0]=419-20122026-74&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 865
+        transfer: "Same airport Moscow VKO (5h 25m) — only shown if you turn OFF 'No Moscow'.",
+        leg2: {
+          title: "UVT Aero RT-302 · 21:45 VKO → 23:35 Bugulma UUA (2 left)",
+          desc: "8,554 ₽ (£79 w/ 20 kg) + ~£30 2nd bag. Only 50 min to Almetyevsk!",
+          btn: "Tutu £79",
+          url: "https://avia.tutu.ru/f/Moskva/Bugulma/?class=Y&travelers=1&route[0]=491-21122026-20"
+        }
       },
       {
-        "id": 21,
-        "rank": 21,
-        "depDate": "Dec 20",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "SUN 20 TRIP.COM £361 (30 KG) + NORDWIND",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 19:55 STN (Trip.com) + Nordwind Mon 17:15 IST → KZN",
-        "dates": "Sun Dec 20 19:55 → Mon Dec 21 21:45 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1370,
-        "flightLabel": "22h 50m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1580,
-        "doorLabel": "26h 20m",
-        "layoverLabel": "14h 35m Istanbul gap (incl. SAW→IST transfer)",
-        "totalMin": 558,
-        "totalMax": 575,
-        "totalDisplay": "~£558–£575",
-        "bagSummary": "40 kg (£515 w/ 30+20 kg!) • Trip.com Comfort Flex 30 kg = £361",
-        "leg1": {
-          "title": "Leg 1: Pegasus PC 7294 STN → SAW via Trip.com (Sun Dec 20)",
-          "schedule": "Sun 20 19:55 STN → Mon 21 02:40 SAW (3h 45m)",
-          "price": "£335 Saver (25 kg) / £361 Comfort Flex (30 kg + 8 kg cabin) + ~£15 (+10 kg) + £25 bus",
-          "bag": "40 kg checked + 8 kg cabin"
+        id: "mow-sat19-uua",
+        rank: 22,
+        dateISO: "2026-12-19",
+        dateTxt: "Sat 19 Dec",
+        from: "STN", to: "UUA",
+        dep: "22:10", arr: "23:55", nextDay: "+1",
+        airlines: "Pegasus + UVT Aero",
+        tag: "via Moscow · Bugulma 50m", tagType: "amber",
+        stops: 2, via: "SAW · VKO", viaMoscow: true, ukCards: false, sameAirport: true,
+        flightMin: 1365, layoverMin: 795, layoverTxt: "7h 20m SAW + 5h 55m VKO",
+        price40: 525, price20: 452,
+        leg1: {
+          title: "Pegasus · 22:10 STN → SAW → 16:20 Moscow VKO",
+          desc: "£373 OneTwoTrip (20 kg) + ~£35 extra 20 kg.",
+          btn: "OneTwoTrip £373",
+          url: "https://www.onetwotrip.com/en-gb/f/search/1912LONMOW?sc=E&p=1_0_0"
         },
-        "leg2": {
-          "title": "Leg 2: Nordwind N4-1016 IST → KZN (Mon Dec 21)",
-          "schedule": "Mon 21 17:15 IST → 21:45 KZN (4h 30m)",
-          "price": "~£157–£174 (Оптимум 20 kg 13,914 ₽ / £129 + £28–£45 2nd 20 kg)",
-          "bag": "2×20 kg checked + 10 kg cabin"
-        },
-        "note": "Clean Sun Dec 20 Pegasus + Nordwind combo — Trip.com drops it £25–£30 below Pegasus direct!",
-        "links": [
-          {
-            "label": "Book Trip.com Sun 20 (£335–£361)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-20&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Nordwind Mon 21 (Tutu)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 875
-      },
-      {
-        "id": 22,
-        "rank": 22,
-        "depDate": "Dec 17",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "★ CHEAPEST MOSCOW-FREE! • TRIP.COM £319 (30 KG)",
-        "badgeType": "success",
-        "routeTitle": "Pegasus 17:25 STN (Trip.com) + Nordwind Fri 17:15 IST → KZN",
-        "dates": "Thu Dec 17 17:25 → Fri Dec 18 21:45 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1520,
-        "flightLabel": "25h 20m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1730,
-        "doorLabel": "28h 50m",
-        "layoverLabel": "17h 05m overnight Istanbul (SAW→IST transfer) — 1 stop",
-        "totalMin": 480,
-        "totalMax": 497,
-        "totalDisplay": "~£480–£497",
-        "bagSummary": "40 kg (~£437 w/ 30+20 kg!) • Nordwind Fri 18 is ONLY £93 w/ 20 kg!",
-        "leg1": {
-          "title": "Leg 1: Pegasus STN → SAW via Trip.com (Thu Dec 17)",
-          "schedule": "Thu 17 17:25 STN → Fri 18 00:10 SAW (3h 45m)",
-          "price": "£292 Saver (25 kg) / £319 Comfort Flex (30 kg + 8 kg cabin) + ~£15 (+10 kg) + £25 bus",
-          "bag": "Trip.com saves £22–£40 vs Pegasus direct!"
-        },
-        "leg2": {
-          "title": "Leg 2: Nordwind N4-1016 IST → KZN (Fri Dec 18)",
-          "schedule": "Fri 18 17:15 IST → 21:45 KZN (4h 30m)",
-          "price": "~£121–£138 (Оптимум 20 kg 9,993 ₽ / £93 + £28–£45 2nd 20 kg)",
-          "bag": "2×20 kg (40 kg) checked + 10 kg cabin"
-        },
-        "note": "CHEAPEST Moscow-free 40 kg route of the entire week! Want 6h shorter layover? Take Thu 23:20 STN (#3 below) for 22h 55m door-to-door.",
-        "links": [
-          {
-            "label": "Book Trip.com Thu 17 (£292–£319)",
-            "url": "https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=2026-12-17&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Nordwind Fri 18 (Tutu £93)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-18122026-33&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 1025
-      },
-      {
-        "id": 23,
-        "rank": 23,
-        "depDate": "Dec 20",
-        "dest": "KZN",
-        "destName": "Kazan (KZN)",
-        "country": "Turkey",
-        "badge": "CHEAPEST SUN 20 1-STOP • AJET £267 + NORDWIND",
-        "badgeType": "success",
-        "routeTitle": "AJet (17:45 STN, £267!) + Nordwind Mon 17:15 IST → KZN",
-        "dates": "Sun Dec 20 17:45 → Mon Dec 21 21:45 KZN",
-        "stops": 1,
-        "sameAirport": false,
-        "singleTicket": false,
-        "ukCardsBoth": false,
-        "flightMin": 1500,
-        "flightLabel": "25h 00m",
-        "driveMin": 210,
-        "driveLabel": "3h 30m",
-        "doorMin": 1710,
-        "doorLabel": "28h 30m",
-        "layoverLabel": "16h 35m Istanbul gap (incl. SAW→IST transfer)",
-        "totalMin": 520,
-        "totalMax": 560,
-        "totalDisplay": "~£520–£560",
-        "bagSummary": "40 kg checked • Cheapest Sun Dec 20 Moscow-free route!",
-        "leg1": {
-          "title": "Leg 1: AJet STN → SAW (Sun Dec 20)",
-          "schedule": "Sun 20 17:45 STN → Mon 21 00:40 SAW (3h 55m)",
-          "price": "£267 Google base + ~£65–£90 for 40 kg + ~£25 SAW→IST",
-          "bag": "2×20 kg checked"
-        },
-        "leg2": {
-          "title": "Leg 2: Nordwind N4-1016 IST → KZN (Mon Dec 21)",
-          "schedule": "Mon 21 17:15 IST → 21:45 KZN (4h 30m)",
-          "price": "~£157–£174 (Оптимум 20 kg 13,914 ₽ / £129 + £28–£45 2nd 20 kg)",
-          "bag": "2×20 kg (40 kg) checked + 10 kg cabin"
-        },
-        "note": "Lowest Sun Dec 20 price into Kazan (long Istanbul gap lets you rest at an airport hotel near IST).",
-        "links": [
-          {
-            "label": "Book AJet Sun 20 (Google £267)",
-            "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhorEgoyMDI2LTEyLTIwKABqDAgCEggvbS8wNGpwbHINCAMSCS9tLzA5OTQ5bUABSAFwAYIBCwj___________8BmAEC&hl=en-GB&curr=GBP",
-            "primary": true
-          },
-          {
-            "label": "Book Nordwind Mon 21 (Tutu)",
-            "url": "https://avia.tutu.ru/f/Stambul/Kazan/?class=Y&travelers=1&route[0]=419-21122026-33&ff-b-transfers_count=transfers_0",
-            "primary": true
-          }
-        ],
-        "layoverMin": 995
+        transfer: "Same airport Moscow VKO (5h 55m) — hidden when 'No Moscow' is on.",
+        leg2: {
+          title: "UVT Aero RT-306 · 22:15 VKO → 23:55 Bugulma UUA (3 left)",
+          desc: "8,554 ₽ (£79 w/ 20 kg) + ~£30 2nd bag.",
+          btn: "Tutu £79",
+          url: "https://avia.tutu.ru/f/Moskva/Bugulma/?class=Y&travelers=1&route[0]=491-20122026-20"
+        }
       }
     ];
 
+    /* LocalStorage for user's own flights, bookmarks, and notes */
+    const LS_CUSTOM = "alm_custom_flights_v1";
+    const LS_SAVED = "alm_saved_ids_v1";
+    const LS_NOTES = "alm_notes_v1";
+
+    let customFlights = JSON.parse(localStorage.getItem(LS_CUSTOM) || "[]");
+    let savedIds = new Set(JSON.parse(localStorage.getItem(LS_SAVED) || "[]"));
+    let userNotes = JSON.parse(localStorage.getItem(LS_NOTES) || "{}");
+    let openIds = new Set();
+
     const state = {
-      view: "cards",
       dest: "ALL",
-      depDate: "ALL",
-      country: "ALL",
-      sort: "recommended",
-      under700Only: true,
-      max12Only: true,
-      fastOnly: false,
-      oneStopOnly: false,
-      sameAirportOnly: false,
-      ukCardOnly: false
+      dateISO: "",
+      bag: "40",
+      maxPrice: 700,
+      maxLay: 720,
+      noMoscow: true,
+      ukCards: false,
+      sort: "best"
     };
 
-    function badgeClass(type) {
-      if (type === "success") return "chip-success";
-      if (type === "warning") return "chip-warning";
-      return "chip-error";
+    function fmtDur(m) {
+      const h = Math.floor(m / 60);
+      const mm = m % 60;
+      return `${h}h ${String(mm).padStart(2, "0")}m`;
+    }
+
+    function ddmm(iso) {
+      if (!iso) return "1912";
+      const [y, m, d] = iso.split("-");
+      return `${d}${m}`;
+    }
+
+    function ddmmyyyy(iso) {
+      if (!iso) return "20122026";
+      const [y, m, d] = iso.split("-");
+      return `${d}${m}${y}`;
+    }
+
+    function nextDayISO(iso) {
+      if (!iso) return "2026-12-20";
+      const dt = new Date(iso + "T12:00:00Z");
+      dt.setUTCDate(dt.getUTCDate() + 1);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function renderLiveBar() {
+      const dateUse = state.dateISO || "2026-12-19";
+      const leg2Date = nextDayISO(dateUse);
+      const destCode = state.dest === "ALL" ? "KZN" : state.dest;
+      const [tutuSlug, tutuId] = TUTU_SLUG[destCode] || ["Kazan", 33];
+      const dLabel = state.dateISO
+        ? new Date(state.dateISO + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })
+        : "19 Dec";
+
+      const tripUrl = `https://uk.trip.com/flights/london-to-istanbul/tickets-lon-ist?dcity=lon&acity=ist&ddate=${dateUse}&flighttype=s&class=y&quantity=1&nonstoponly=on&curr=GBP`;
+      const skyUrl = `https://www.skyscanner.net/transport/flights/lond/ista/${dateUse.slice(2).replace(/-/g, "")}/?adultsv2=1&cabinclass=economy&preferdirects=true`;
+      const gUrl = `https://www.google.com/travel/flights?hl=en-GB&curr=GBP&q=Flights%20from%20London%20to%20Istanbul%20on%20${dateUse}%20one%20way%20nonstop`;
+      const aviaUrl = `https://www.aviasales.ru/search/IST${ddmm(leg2Date)}${destCode}1`;
+      const tutuUrl = `https://avia.tutu.ru/f/Stambul/${tutuSlug}/?class=Y&travelers=1&route[0]=419-${ddmmyyyy(leg2Date)}-${tutuId}&ff-b-transfers_count=transfers_0`;
+
+      document.getElementById("live-bar").innerHTML = `
+        <span>Search <strong>${dLabel}</strong> live:</span>
+        <a class="live-link" href="${tripUrl}" target="_blank" rel="noopener noreferrer">Trip.com LON→IST &#8599;</a>
+        <a class="live-link" href="${skyUrl}" target="_blank" rel="noopener noreferrer">Skyscanner LON→IST &#8599;</a>
+        <a class="live-link" href="${gUrl}" target="_blank" rel="noopener noreferrer">Google Flights &#8599;</a>
+        <a class="live-link" href="${aviaUrl}" target="_blank" rel="noopener noreferrer">Aviasales IST→${destCode} &#8599;</a>
+        <a class="live-link" href="${tutuUrl}" target="_blank" rel="noopener noreferrer">Tutu IST→${destCode} &#8599;</a>
+      `;
+    }
+
+    function allFlights() {
+      return [...customFlights, ...BASE_FLIGHTS];
+    }
+
+    function getPrice(f) {
+      return state.bag === "20" ? f.price20 : f.price40;
     }
 
     function getFiltered() {
-      const list = ROUTES.filter((r) => {
-        if (state.dest !== "ALL" && r.dest !== state.dest) return false;
-        if (state.depDate !== "ALL" && r.depDate !== state.depDate) return false;
-        if (state.country !== "ALL" && r.country !== state.country) return false;
-        if (state.under700Only && r.totalMin > 700) return false;
-        if (state.max12Only && r.layoverMin > 720) return false;
-        if (state.fastOnly && r.doorMin > 1320) return false;
-        if (state.oneStopOnly && r.stops > 1) return false;
-        if (state.sameAirportOnly && !r.sameAirport) return false;
-        if (state.ukCardOnly && !r.ukCardsBoth) return false;
+      const list = allFlights().filter((f) => {
+        if (state.sort === "saved") return savedIds.has(f.id);
+        if (state.dest !== "ALL" && f.to !== state.dest) return false;
+        if (state.dateISO && f.dateISO !== state.dateISO) return false;
+        if (state.noMoscow && f.viaMoscow) return false;
+        if (state.ukCards && !f.ukCards) return false;
+        if (state.maxPrice && getPrice(f) > state.maxPrice) return false;
+        if (state.maxLay && f.layoverMin > state.maxLay) return false;
         return true;
       });
 
       list.sort((a, b) => {
-        if (state.sort === "door") return (a.doorMin - b.doorMin) || (a.totalMin - b.totalMin);
-        if (state.sort === "flight") return (a.flightMin - b.flightMin) || (a.totalMin - b.totalMin);
-        if (state.sort === "price") return (a.totalMin - b.totalMin) || (a.doorMin - b.doorMin);
-        if (state.sort === "drive") return (a.driveMin - b.driveMin) || (a.totalMin - b.totalMin);
-        if (state.sort === "stops") return (a.stops - b.stops) || (a.doorMin - b.doorMin);
-        return a.rank - b.rank;
+        if (state.sort === "price") return getPrice(a) - getPrice(b) || a.flightMin - b.flightMin;
+        if (state.sort === "fast") return (a.flightMin + DRIVE_MIN[a.to]) - (b.flightMin + DRIVE_MIN[b.to]);
+        if (state.sort === "layover") return a.layoverMin - b.layoverMin || getPrice(a) - getPrice(b);
+        return (a.custom ? -1 : 0) - (b.custom ? -1 : 0) || a.rank - b.rank;
       });
+
       return list;
     }
 
-    function renderCards(list) {
-      const el = document.getElementById("view-cards");
-      if (!list.length) {
-        el.innerHTML = `<div class="card route-card" style="text-align:center;"><strong>No routes match these filters</strong><div class="text-muted" style="margin-top:4px;">Click Reset to view all 23 Moscow-free Dec 17–20 routes.</div></div>`;
-        return;
-      }
+    function render() {
+      renderLiveBar();
+      document.getElementById("saved-count").textContent = savedIds.size;
 
-      el.innerHTML = list.map((r) => `
-        <article class="card route-card">
-          <div class="route-head">
-            <div style="min-width:0;">
-              <div class="pill-row">
-                <span class="chip chip-primary">${r.destName} • ${r.driveLabel} drive</span>
-                <span class="chip ${badgeClass(r.badgeType)}">${r.badge}</span>
-                <span class="chip">via ${r.country}</span>
-                ${r.singleTicket ? `<span class="chip chip-success">1 Ticket • UK Card</span>` : (r.ukCardsBoth ? `<span class="chip chip-success">UK Cards Both Legs</span>` : "")}
-              </div>
-              <h2 class="route-title">${r.routeTitle}</h2>
-              <div class="route-meta">
-                <span><strong>Schedule:</strong> ${r.dates}</span>
-                <span><strong>${r.stops} ${r.stops === 1 ? "stop" : "stops"}</strong></span>
-                <span>${r.layoverLabel}</span>
-              </div>
-            </div>
-
-            <div class="right-boxes">
-              <div class="time-box">
-                <div class="time-kicker">Door-to-Door (Almetyevsk)</div>
-                <div class="time-value">${r.doorLabel}</div>
-                <div class="time-sub"><strong>${r.flightLabel}</strong> fly + ${r.driveLabel} drive</div>
-              </div>
-              <div class="price-box">
-                <div class="price-kicker">Grand Total (40–46 kg)</div>
-                <div class="price-value">${r.totalDisplay}</div>
-                <div class="price-sub">${r.bagSummary}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="legs-grid">
-            <div class="leg-box">
-              <div class="leg-title">${r.leg1.title}</div>
-              <div class="leg-sched">${r.leg1.schedule}</div>
-              <div class="leg-line"><strong>Cost:</strong> ${r.leg1.price}</div>
-              <div class="leg-line"><strong>Baggage:</strong> ${r.leg1.bag}</div>
-            </div>
-            <div class="leg-box">
-              <div class="leg-title">${r.leg2.title}</div>
-              <div class="leg-sched">${r.leg2.schedule}</div>
-              <div class="leg-line"><strong>Cost:</strong> ${r.leg2.price}</div>
-              <div class="leg-line"><strong>Baggage:</strong> ${r.leg2.bag}</div>
-            </div>
-          </div>
-
-          <div class="route-foot">
-            <p class="route-note"><strong>Note:</strong> ${r.note}</p>
-            <div class="btn-group">
-              ${r.links.map((lk) => `
-                <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="btn-link ${lk.primary ? "primary" : ""}">
-                  ${lk.label} &#8599;
-                </a>
-              `).join("")}
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function renderTable(list) {
-      const tbody = document.getElementById("table-body");
-      document.getElementById("table-count").textContent = `${list.length} Moscow-free route${list.length === 1 ? "" : "s"} shown`;
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:24px;" class="text-muted">No routes match your current filters.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map((r, i) => `
-        <tr>
-          <td style="white-space:nowrap;"><strong>#${i + 1} ${r.destName}</strong><div class="text-muted">${r.country}</div></td>
-          <td style="white-space:nowrap; font-weight:700;">${r.depDate}</td>
-          <td style="min-width:190px;"><strong>${r.routeTitle}</strong><div class="text-muted" style="font-size:11.5px; margin-top:2px;">${r.dates}<br>${r.layoverLabel}</div></td>
-          <td style="white-space:nowrap;" class="num"><strong>${r.stops} ${r.stops === 1 ? "stop" : "stops"}</strong><div class="text-muted" style="font-size:11px;">${r.sameAirport ? "Same airport" : "SAW→IST bus"}</div></td>
-          <td style="white-space:nowrap;" class="num"><strong>${r.flightLabel}</strong></td>
-          <td style="white-space:nowrap;" class="${r.driveMin <= 90 ? "text-green" : ""}">${r.driveLabel}</td>
-          <td style="white-space:nowrap;" class="num"><strong class="${r.doorMin <= 1295 ? "text-green" : "text-blue"}" style="font-size:13.5px;">${r.doorLabel}</strong></td>
-          <td style="min-width:185px; font-size:11.5px;"><strong>L1:</strong> ${r.leg1.price}<br><strong>L2:</strong> ${r.leg2.price}</td>
-          <td style="white-space:nowrap;" class="num"><strong style="font-size:13.5px;">${r.totalDisplay}</strong><div class="text-muted" style="font-size:11px;">${r.singleTicket ? "1 Ticket" : (r.ukCardsBoth ? "UK Cards" : "UK+MIR")}</div></td>
-          <td>
-            <div class="table-links">
-              ${r.links.map((lk) => `
-                <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="btn-link ${lk.primary ? "primary" : ""}">
-                  ${lk.label} &#8599;
-                </a>
-              `).join("")}
-            </div>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function updateUI() {
       const list = getFiltered();
-      document.getElementById("count-cards").textContent = list.length;
-      renderCards(list);
-      renderTable(list);
+      const bagTxt = state.bag === "20" ? "20 kg · 1 bag" : "40 kg · 2 bags";
+      document.getElementById("result-count").textContent =
+        `${list.length} flight${list.length === 1 ? "" : "s"} found · prices include ${bagTxt}`;
 
-      document.getElementById("filter-bar").classList.toggle("hidden", state.view === "extras" || state.view === "istanbul6");
-      document.getElementById("view-cards").classList.toggle("hidden", state.view !== "cards");
-      document.getElementById("view-table").classList.toggle("hidden", state.view !== "table");
-      document.getElementById("view-istanbul6").classList.toggle("hidden", state.view !== "istanbul6");
-      document.getElementById("view-extras").classList.toggle("hidden", state.view !== "extras");
+      const container = document.getElementById("flight-list");
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty">
+            <strong>No saved flights match these exact filters</strong>
+            <p>Use the live search links in the top navy bar for custom dates, or widen your max price / layover.</p>
+            <button class="cta-btn" style="width:auto;" onclick="showAll()">Show all flights</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((f) => {
+        const price = getPrice(f);
+        const driveM = DRIVE_MIN[f.to] || 210;
+        const doorTxt = fmtDur(f.flightMin + driveM);
+        const isSaved = savedIds.has(f.id);
+        const isOpen = openIds.has(f.id);
+        const noteVal = (userNotes[f.id] || "").replace(/"/g, "&quot;");
+        const shortLay = f.layoverMin <= 420;
+
+        return `
+          <article class="ticket ${isOpen ? "open" : ""}" data-id="${f.id}">
+            <div class="ticket-main" onclick="toggleOpen('${f.id}')">
+              <div class="ticket-left">
+                <div class="t-top">
+                  <div class="t-airlines">
+                    <span>${f.airlines}</span>
+                    <span class="t-date">· ${f.dateTxt}</span>
+                    ${f.tag ? `<span class="tag tag-${f.tagType || "blue"}">${f.tag}</span>` : ""}
+                    ${f.custom ? `<span class="tag tag-green">Added by you</span>` : ""}
+                  </div>
+                  <button class="heart-btn ${isSaved ? "saved" : ""}" title="Save flight" onclick="event.stopPropagation(); toggleSave('${f.id}')">
+                    ${isSaved ? "&#9829;" : "&#9825;"}
+                  </button>
+                </div>
+
+                <div class="timeline">
+                  <div class="endpoint">
+                    <div class="time">${f.dep}</div>
+                    <div class="code">${f.from}</div>
+                  </div>
+
+                  <div class="middle">
+                    <div class="dur">${fmtDur(f.flightMin)} · ${f.stops} stop${f.stops > 1 ? "s" : ""}</div>
+                    <div class="track"><span class="stop-dot"></span></div>
+                    <div class="layover-txt ${shortLay ? "short" : ""}">${f.layoverTxt}</div>
+                  </div>
+
+                  <div class="endpoint end">
+                    <div class="time">${f.arr}${f.nextDay ? `<sup>${f.nextDay}</sup>` : ""}</div>
+                    <div class="code">${f.to} (${CITY_NAME[f.to] || f.to})</div>
+                  </div>
+                </div>
+
+                <div class="t-sub">
+                  <span><strong>${doorTxt}</strong> to Almetyevsk (+${DRIVE_TXT[f.to] || "3h 30m"} drive)</span>
+                  <span>${f.ukCards ? "UK cards OK" : "Leg 2: MIR card"}</span>
+                </div>
+              </div>
+
+              <div class="ticket-right">
+                <div>
+                  <div class="price-num">£${price.toLocaleString()}</div>
+                  <div class="price-bag">${bagTxt}</div>
+                </div>
+                <button class="cta-btn" onclick="event.stopPropagation(); toggleOpen('${f.id}')">
+                  ${isOpen ? "Hide" : "Book ▾"}
+                </button>
+              </div>
+            </div>
+
+            <div class="drawer">
+              <div class="step">
+                <div class="step-info">
+                  <div class="step-title">1. ${f.leg1.title}</div>
+                  <div class="step-desc">${f.leg1.desc}</div>
+                </div>
+                ${f.leg1.url ? `<a class="book-link" href="${f.leg1.url}" target="_blank" rel="noopener noreferrer">${f.leg1.btn || "Book Leg 1"} &#8599;</a>` : ""}
+              </div>
+
+              <div class="layover-banner ${f.sameAirport ? "ok" : ""}">${f.transfer}</div>
+
+              ${f.leg2 ? `
+                <div class="step">
+                  <div class="step-info">
+                    <div class="step-title">2. ${f.leg2.title}</div>
+                    <div class="step-desc">${f.leg2.desc}</div>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                    ${f.leg2.url ? `<a class="book-link" href="${f.leg2.url}" target="_blank" rel="noopener noreferrer">${f.leg2.btn || "Book Leg 2"} &#8599;</a>` : ""}
+                    ${f.leg2.url2 ? `<a class="book-link secondary" href="${f.leg2.url2}" target="_blank" rel="noopener noreferrer">${f.leg2.btn2} &#8599;</a>` : ""}
+                  </div>
+                </div>
+              ` : ""}
+
+              <div class="drawer-note">
+                <input class="note-input" type="text" placeholder="Add your own note for this flight…" value="${noteVal}" oninput="saveNote('${f.id}', this.value)" />
+                ${f.custom ? `<button class="del-btn" onclick="deleteCustom('${f.id}')">Delete</button>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.view = btn.dataset.view;
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        updateUI();
-      });
-    });
+    window.toggleOpen = (id) => {
+      if (openIds.has(id)) openIds.delete(id);
+      else openIds.add(id);
+      render();
+    };
 
-    document.querySelectorAll(".dest-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.dest = btn.dataset.dest;
-        document.querySelectorAll(".dest-pill").forEach((b) => b.classList.toggle("active", b === btn));
-        updateUI();
-      });
-    });
+    window.toggleSave = (id) => {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      localStorage.setItem(LS_SAVED, JSON.stringify([...savedIds]));
+      render();
+    };
 
-    document.getElementById("filter-date").addEventListener("change", (e) => { state.depDate = e.target.value; updateUI(); });
-    document.getElementById("filter-country").addEventListener("change", (e) => { state.country = e.target.value; updateUI(); });
-    document.getElementById("sort-by").addEventListener("change", (e) => { state.sort = e.target.value; updateUI(); });
-    document.getElementById("filter-under700").addEventListener("change", (e) => { state.under700Only = e.target.checked; updateUI(); });
-    document.getElementById("filter-max12").addEventListener("change", (e) => { state.max12Only = e.target.checked; updateUI(); });
-    document.getElementById("filter-fast").addEventListener("change", (e) => { state.fastOnly = e.target.checked; updateUI(); });
-    document.getElementById("filter-onestop").addEventListener("change", (e) => { state.oneStopOnly = e.target.checked; updateUI(); });
-    document.getElementById("filter-sameairport").addEventListener("change", (e) => { state.sameAirportOnly = e.target.checked; updateUI(); });
-    document.getElementById("filter-ukcard").addEventListener("change", (e) => { state.ukCardOnly = e.target.checked; updateUI(); });
+    window.saveNote = (id, val) => {
+      userNotes[id] = val;
+      localStorage.setItem(LS_NOTES, JSON.stringify(userNotes));
+    };
 
-    document.getElementById("reset-filters").addEventListener("click", () => {
+    window.deleteCustom = (id) => {
+      customFlights = customFlights.filter((f) => f.id !== id);
+      savedIds.delete(id);
+      localStorage.setItem(LS_CUSTOM, JSON.stringify(customFlights));
+      localStorage.setItem(LS_SAVED, JSON.stringify([...savedIds]));
+      render();
+    };
+
+    window.showAll = () => {
       state.dest = "ALL";
-      state.depDate = "ALL";
-      state.country = "ALL";
-      state.sort = "recommended";
-      state.under700Only = false;
-      state.max12Only = false;
-      state.fastOnly = false;
-      state.oneStopOnly = false;
-      state.sameAirportOnly = false;
-      state.ukCardOnly = false;
-      document.getElementById("filter-date").value = "ALL";
-      document.getElementById("filter-country").value = "ALL";
-      document.getElementById("sort-by").value = "recommended";
-      document.getElementById("filter-under700").checked = false;
-      document.getElementById("filter-max12").checked = false;
-      document.getElementById("filter-fast").checked = false;
-      document.getElementById("filter-onestop").checked = false;
-      document.getElementById("filter-sameairport").checked = false;
-      document.getElementById("filter-ukcard").checked = false;
-      document.querySelectorAll(".dest-pill").forEach((b) => b.classList.toggle("active", b.dataset.dest === "ALL"));
-      updateUI();
+      state.dateISO = "";
+      state.maxPrice = "";
+      state.maxLay = 9999;
+      state.ukCards = false;
+      state.sort = "best";
+      document.getElementById("inp-dest").value = "ALL";
+      document.getElementById("inp-date").value = "";
+      document.getElementById("inp-maxprice").value = "";
+      document.getElementById("inp-maxlay").value = "9999";
+      document.getElementById("chk-ukcard").checked = false;
+      document.getElementById("pill-ukcard").classList.remove("on");
+      syncChips();
+      syncSort();
+      render();
+    };
+
+    function syncChips() {
+      document.querySelectorAll(".date-chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.date === state.dateISO);
+      });
+    }
+    function syncSort() {
+      document.querySelectorAll(".sort-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.sort === state.sort);
+      });
+    }
+
+    /* Event bindings */
+    document.getElementById("inp-dest").addEventListener("change", (e) => {
+      state.dest = e.target.value;
+      if (state.dest === "UUA") {
+        state.noMoscow = false;
+        document.getElementById("chk-nomoscow").checked = false;
+        document.getElementById("pill-nomoscow").classList.remove("on");
+      }
+      render();
     });
 
-    updateUI();
+    document.getElementById("inp-date").addEventListener("change", (e) => {
+      state.dateISO = e.target.value;
+      syncChips();
+      render();
+    });
+
+    document.querySelectorAll(".date-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.dateISO = btn.dataset.date;
+        document.getElementById("inp-date").value = state.dateISO;
+        syncChips();
+        render();
+      });
+    });
+
+    document.getElementById("inp-bag").addEventListener("change", (e) => {
+      state.bag = e.target.value;
+      render();
+    });
+
+    document.getElementById("inp-maxprice").addEventListener("input", (e) => {
+      const v = parseInt(e.target.value, 10);
+      state.maxPrice = isNaN(v) ? "" : v;
+      render();
+    });
+
+    document.getElementById("inp-maxlay").addEventListener("change", (e) => {
+      state.maxLay = parseInt(e.target.value, 10) || 9999;
+      render();
+    });
+
+    document.getElementById("chk-nomoscow").addEventListener("change", (e) => {
+      state.noMoscow = e.target.checked;
+      document.getElementById("pill-nomoscow").classList.toggle("on", state.noMoscow);
+      render();
+    });
+
+    document.getElementById("chk-ukcard").addEventListener("change", (e) => {
+      state.ukCards = e.target.checked;
+      document.getElementById("pill-ukcard").classList.toggle("on", state.ukCards);
+      render();
+    });
+
+    document.querySelectorAll(".sort-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.sort = btn.dataset.sort;
+        syncSort();
+        render();
+      });
+    });
+
+    document.getElementById("btn-show-all").addEventListener("click", window.showAll);
+
+    const composer = document.getElementById("composer");
+    document.getElementById("btn-toggle-add").addEventListener("click", () => {
+      composer.classList.toggle("hidden");
+    });
+    document.getElementById("btn-close-add").addEventListener("click", () => {
+      composer.classList.add("hidden");
+    });
+
+    document.getElementById("add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const iso = document.getElementById("c-date").value;
+      const dTxt = new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+      const price = parseInt(document.getElementById("c-price").value, 10) || 0;
+      const durHrs = parseFloat(document.getElementById("c-dur").value) || 16;
+      const layStr = document.getElementById("c-lay").value.trim();
+      const layMatch = layStr.match(/[\d.]+/);
+      const layMin = layMatch ? Math.round(parseFloat(layMatch[0]) * 60) : 360;
+      const url = document.getElementById("c-url").value.trim();
+      const note = document.getElementById("c-note").value.trim();
+      const to = document.getElementById("c-to").value;
+      const from = document.getElementById("c-from").value;
+      const dep = document.getElementById("c-dep").value.trim();
+      const arr = document.getElementById("c-arr").value.trim();
+      const air = document.getElementById("c-air").value.trim();
+
+      const item = {
+        id: "custom-" + Date.now(),
+        rank: 0,
+        custom: true,
+        dateISO: iso,
+        dateTxt: dTxt,
+        from, to, dep, arr, nextDay: "",
+        airlines: air,
+        tag: "", tagType: "green",
+        stops: 1, via: layStr, viaMoscow: /mow|svo|vko|dme|moscow/i.test(layStr),
+        ukCards: true, sameAirport: false,
+        flightMin: Math.round(durHrs * 60),
+        layoverMin: layMin,
+        layoverTxt: layStr,
+        price40: price,
+        price20: price,
+        leg1: {
+          title: `${air} · ${dep} ${from} → ${arr} ${to}`,
+          desc: note || "Custom flight added by you.",
+          btn: url ? "Open booking link" : "",
+          url
+        },
+        transfer: `Layover: ${layStr}`,
+        leg2: null
+      };
+
+      customFlights.unshift(item);
+      localStorage.setItem(LS_CUSTOM, JSON.stringify(customFlights));
+      if (note) {
+        userNotes[item.id] = note;
+        localStorage.setItem(LS_NOTES, JSON.stringify(userNotes));
+      }
+      e.target.reset();
+      document.getElementById("c-date").value = iso;
+      composer.classList.add("hidden");
+      render();
+    });
+
+    render();
   </script>
 </body>
 </html>
