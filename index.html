@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>London → Almetyevsk Flights</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071a36'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23ff6b00'%3E✈%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --navy: #071a36;
@@ -117,21 +118,18 @@
     /* Date chips row inside header */
     .date-strip {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
       padding: 10px 0 2px;
-      scrollbar-width: none;
     }
-    .date-strip::-webkit-scrollbar { display: none; }
     .date-chip {
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.22);
       background: rgba(255,255,255,0.08);
       color: #e2e8f0;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -181,20 +179,17 @@
     }
     .sort-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-    .sort-tabs::-webkit-scrollbar { display: none; }
     .sort-btn {
-      flex-shrink: 0;
       border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -684,11 +679,11 @@
 
       <!-- Quick date selector chips -->
       <div class="date-strip" id="date-chips">
-        <button class="date-chip active" data-date="">Any (Dec 17–20)</button>
-        <button class="date-chip" data-date="2026-12-17">Thu 17 Dec</button>
-        <button class="date-chip" data-date="2026-12-18">Fri 18 Dec</button>
-        <button class="date-chip" data-date="2026-12-19">Sat 19 Dec</button>
-        <button class="date-chip" data-date="2026-12-20">Sun 20 Dec</button>
+        <button class="date-chip active" data-date="">Any</button>
+        <button class="date-chip" data-date="2026-12-17">Thu 17</button>
+        <button class="date-chip" data-date="2026-12-18">Fri 18</button>
+        <button class="date-chip" data-date="2026-12-19">Sat 19</button>
+        <button class="date-chip" data-date="2026-12-20">Sun 20</button>
       </div>
 
       <!-- Live search launcher for ANY chosen date / destination -->
@@ -706,7 +701,7 @@
           <button class="sort-btn active" data-sort="best">Best</button>
           <button class="sort-btn" data-sort="price">Cheapest</button>
           <button class="sort-btn" data-sort="fast">Fastest</button>
-          <button class="sort-btn" data-sort="layover">Short layover</button>
+          <button class="sort-btn" data-sort="layover">Layover</button>
           <button class="sort-btn" data-sort="saved">Saved (<span id="saved-count">0</span>)</button>
         </div>
 
